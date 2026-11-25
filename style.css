@@ -25,12 +25,14 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden; /* Evita rolagem horizontal indesejada no celular */
 }
 
 body {
     background-color: var(--cor-fundo-claro);
     color: var(--cor-texto);
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 .container {
@@ -45,7 +47,7 @@ body {
    ========================================= */
 .header {
     background-color: var(--cor-branco);
-    padding: 18px 0;
+    padding: 15px 0;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     position: sticky;
     top: 0;
@@ -56,6 +58,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 .logo {
@@ -69,6 +73,26 @@ body {
     color: var(--cor-destaque);
 }
 
+/* Estilo para os links de navegação (Dicas e Aulas, Sobre, etc.) */
+.nav-links, .header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a, .header nav a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .header nav a:hover {
+    color: var(--cor-destaque);
+}
+
 .btn-header {
     background-color: var(--cor-whatsapp);
     color: var(--cor-branco);
@@ -78,7 +102,10 @@ body {
     font-weight: 600;
     font-size: 0.9rem;
     cursor: pointer;
+    text-decoration: none;
     transition: 0.3s;
+    display: inline-block;
+    text-align: center;
 }
 
 .btn-header:hover {
@@ -92,12 +119,13 @@ body {
 .hero {
     background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
     color: var(--cor-branco);
-    padding: 90px 0;
+    padding: 80px 0;
     text-align: center;
 }
 
 .hero-content {
     max-width: 800px;
+    margin: 0 auto;
 }
 
 .badge {
@@ -115,9 +143,9 @@ body {
 }
 
 .hero h1 {
-    font-size: 2.6rem;
+    font-size: 2.5rem;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.25;
     margin-bottom: 20px;
 }
 
@@ -158,6 +186,7 @@ body {
     font-weight: 600;
     font-size: 1rem;
     cursor: pointer;
+    text-decoration: none;
     transition: 0.3s;
 }
 
@@ -191,14 +220,14 @@ body {
 
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 30px;
     align-items: stretch;
 }
 
 .card {
     background-color: var(--cor-branco);
-    padding: 35px 30px;
+    padding: 35px 25px;
     border-radius: var(--borda-arredondada);
     box-shadow: var(--sombra-suave);
     text-align: center;
@@ -235,6 +264,7 @@ body {
     padding: 4px 14px;
     border-radius: 50px;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .card-icon {
@@ -264,6 +294,8 @@ body {
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
     transition: 0.3s;
 }
 
@@ -370,20 +402,13 @@ body {
 }
 
 .family-card p {
-    font-size: 0.85rem;
-    font-style: italic;
+    font-size: 0.9rem;
     color: var(--cor-texto-suave);
-    margin-bottom: 10px;
-}
-
-.family-card span {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--cor-destaque);
+    font-style: italic;
 }
 
 /* =========================================
-   6. CHAMADA FINAL (CTA) E RODAPÉ
+   6. CTA FINAL E RODAPÉ
    ========================================= */
 .cta-final {
     background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
@@ -403,52 +428,68 @@ body {
     font-size: 1.05rem;
 }
 
-.btn-whatsapp-large {
-    background-color: var(--cor-whatsapp);
-    color: var(--cor-branco);
-    border: none;
-    padding: 16px 36px;
-    border-radius: 50px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
-    transition: 0.3s;
-}
-
-.btn-whatsapp-large:hover {
-    background-color: var(--cor-whatsapp-hover);
-    transform: translateY(-3px);
-}
-
 .footer {
     background-color: #090d16;
     color: #94a3b8;
-    padding: 25px 0;
-    font-size: 0.85rem;
+    text-align: center;
+    padding: 35px 0;
+    font-size: 0.9rem;
 }
 
-.footer-content {
+.footer-links {
+    margin-top: 15px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: center;
+    gap: 20px;
     flex-wrap: wrap;
-    gap: 15px;
 }
 
-.footer a {
-    color: #94a3b8;
-    text-decoration: underline;
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: 0.3s;
 }
 
-.footer a:hover {
-    color: var(--cor-branco);
+.footer-links a:hover {
+    color: var(--cor-destaque);
 }
 
 /* =========================================
-   7. BOTÃO FLUTUANTE WHATSAPP
+   ESTILO EXATO PARA O SEU FOOTER HTML
    ========================================= */
-.whatsapp-float {
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.footer-content a,
+.footer-content a:visited {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.footer-content a:hover {
+    color: var(--cor-destaque);
+}
+
+/* Centraliza os links da div no celular */
+@media (max-width: 768px) {
+    .footer-content div {
+        justify-content: center;
+    }
+}
+
+/* =========================================
+   BOTÃO FLUTUANTE DO WHATSAPP
+   ========================================= */
+.whatsapp-float, .whatsapp-btn, .btn-whatsapp-float {
     position: fixed;
     bottom: 25px;
     right: 25px;
@@ -456,23 +497,179 @@ body {
     height: 60px;
     background-color: var(--cor-whatsapp);
     color: var(--cor-branco);
-    border: none;
     border-radius: 50%;
-    font-size: 1.8rem;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-    cursor: pointer;
-    z-index: 999;
-    transition: 0.3s;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 1.8rem;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    transition: 0.3s;
+}
+.btn-whatsapp-large {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--cor-whatsapp);
+    color: var(--cor-branco);
+    border-radius: 50px;
+    padding: 15px 32px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    transition: 0.3s;
+    max-width: 100%;
+    text-align: center;
 }
 
-.whatsapp-float:hover {
-    transform: scale(1.1);
+.btn-whatsapp-large:hover {
     background-color: var(--cor-whatsapp-hover);
+    transform: translateY(-2px);
+}
+
+/* Ajuste para celulares */
+@media (max-width: 768px) {
+    .btn-whatsapp-large {
+        display: flex;
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+
+.whatsapp-float:hover, .whatsapp-btn:hover, .btn-whatsapp-float:hover {
+    background-color: var(--cor-whatsapp-hover);
+    transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+    .whatsapp-float, .whatsapp-btn, .btn-whatsapp-float {
+        width: 54px;
+        height: 54px;
+        bottom: 18px;
+        right: 18px;
+        font-size: 1.6rem;
+    }
 }
 
 /* =========================================
-   8. RESPONSIVIDADE (CELULARES)
+   7. MODAIS (PARTITURAS E CIFRAS)
    ========================================= */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.75);
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background-color: var(--cor-branco);
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: 5vh auto;
+    padding: 25px;
+    border-radius: var(--borda-arredondada);
+    position: relative;
+}
+
+/* =========================================
+   8. RESPONSIVIDADE COMPLETA (CELULARES)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Cabeçalho empilhado e centralizado */
+    .header-content {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .nav-links, .header nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .btn-header {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    /* Primeira dobra (Hero) */
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        padding: 14px 20px;
+        text-align: center;
+    }
+
+    /* Seções e Títulos */
+    .materials, .family, .cta-final {
+        padding: 50px 0;
+    }
+
+    .section-title h2, .cta-final h2 {
+        font-size: 1.6rem;
+    }
+
+    /* Remove o zoom do card em destaque para não estourar a tela */
+    .card.featured {
+        transform: none;
+        margin: 10px 0;
+    }
+
+    .card.featured:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Caixa do Autor (David Messias) empilhada no celular */
+    .author-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+        gap: 15px;
+        border-left: none;
+        border-top: 5px solid var(--cor-destaque);
+    }
+
+    /* Modais ajustados para toque no celular */
+    .modal-content {
+        padding: 20px 15px;
+        margin: 2vh auto;
+    }
+
+    /* Rodapé empilhado no celular */
+    footer ul, .footer ul, .rodape ul,
+    .footer-links, .links-rodape, .footer-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
