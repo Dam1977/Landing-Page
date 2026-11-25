@@ -12,21 +12,26 @@
 
   <body>
     <!-- 1. TOPO / CABEÇALHO (Sem distrações) -->
-    <header class="header">
+            <header class="header">
       <div class="container header-content">
-        <a href="#" class="logo">Dam <span>Musical</span></a>
-        <button
-          class="btn-header"
-          onclick="
-            abrirWhatsApp(
-              'Olá David! Vim pelo site e gostaria de mais informações.',
-            )
-          "
-        >
-          Falar no WhatsApp
-        </button>
+        <a href="index.html" class="logo">Dam <span>Musical</span></a>
+        <nav style="display: flex; gap: 15px; align-items: center;">
+          <a href="dicas.html" style="text-decoration: none; color: inherit; font-weight: 600;">Dicas e Aulas</a>
+          <a href="sobre.html" style="text-decoration: none; color: inherit; font-weight: 600;">Sobre</a>
+          <button
+            class="btn-header"
+            onclick="
+              abrirWhatsApp(
+                'Olá David! Vim pelo site e gostaria de mais informações.',
+              )
+            "
+          >
+            Falar no WhatsApp
+          </button>
+        </nav>
       </div>
     </header>
+
 
     <!-- 2. PRIMEIRA DOBRA (Hero Section) -->
     <section class="hero">
