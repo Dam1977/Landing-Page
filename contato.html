@@ -27,7 +27,6 @@
       </p>
 
       <form id="formContato" style="margin-top: 25px; display: flex; flex-direction: column; gap: 15px;">
-        <!-- ⚠️ Cole abaixo a Access Key que chegou no seu Gmail -->
         <input type="hidden" name="access_key" value="3278a9a9-825f-4879-a9dd-4e61d0b9ac4d" />
         <input type="hidden" name="subject" value="Nova mensagem do site Dam Musical" />
         <input type="hidden" name="from_name" value="Dam Musical" />
@@ -96,7 +95,7 @@
         const dados = new FormData(form);
 
         try {
-          const resposta = await fetch("https://web3forms.com", {
+          const resposta = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             body: dados
           });
