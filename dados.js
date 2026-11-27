@@ -17,6 +17,9 @@ const dadosPartituras = [
   { formato: "encore", titulo: "Cadeias Quebrar", detalhe: "Grade", caminho: "Partitura/arquivo.enc/Cadeias Quebrar - Grade.enc" },
   { formato: "encore", titulo: "Caminho No Deserto", detalhe: "Grade", caminho: "Partitura/arquivo.enc/Caminho No Deserto - Grade.enc" },
   { formato: "encore", titulo: "Canta Meu Povo", detalhe: "Clarinete", caminho: "Partitura/arquivo.enc/Canta Meu Povo - Clarinete.enc" },
+  { formato: "encore", titulo: "Canta Meu Povo", detalhe: "Sax-Alto", caminho: "Partitura/arquivo.enc/Canta Meu Povo - Sax Alto.enc" },
+  { formato: "encore", titulo: "Canta Meu Povo", detalhe: "Trombone", caminho: "Partitura/arquivo.enc/Canta Meu Povo - Trombone.enc" },
+  { formato: "encore", titulo: "Canta Meu Povo", detalhe: "Trompete", caminho: "Partitura/arquivo.enc/Canta Meu Povo - Trompete.enc" },
 
   // --- ARQUIVOS MUSESCORE (.mscz) ---
   { formato: "musescore", titulo: "Bondade de Deus", detalhe: "Cello", caminho: "Partitura/partitura.mscz/Bondade de Deus Cello.mscz" },
