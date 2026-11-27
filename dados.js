@@ -100,7 +100,7 @@ const dadosCifras = [
   { categoria: "avulsos", titulo: "Meu Pai - Unaspinho", caminho: "Cifra/Louvores/Meu Pai - Unaspinho.pdf" },
   { categoria: "avulsos", titulo: "Não Conseguirei Sozinho - Samuel Tayrone", caminho: "Cifra/Louvores/Não Conseguirei Sozinho - Samuel Tayrone.pdf" },
   { categoria: "avulsos", titulo: "Não Te Troco - Rafael Bitencourt", caminho: "Cifra/Louvores/Não Te Troco - Rafael Bitencourt.pdf" },
-    { categoria: "avulsos", titulo: "Medley Escudo, Planos de Deus, Sou Um Milagre", caminho: "Cifra/Louvores/Medley Escudo, Planos de Deus, Sou Um Milagre.pdf" },
+  { categoria: "avulsos", titulo: "Medley Escudo, Planos de Deus, Sou Um Milagre", caminho: "Cifra/Louvores/Medley Escudo, Planos de Deus, Sou Um Milagre.pdf" },
   { categoria: "avulsos", titulo: "Medley João 20, Pra Sempre, Pq Ele Vive", caminho: "Cifra/Louvores/Medley João 20, Pra Sempre, Pq Ele Vive.pdf" },
   { categoria: "avulsos", titulo: "Medley Oxigênio, Ainda Tem Vida Ai, Jesus Venceu", caminho: "Cifra/Louvores/Medley Oxigênio + Ainda Tem Vida Ai + Jesus Venceu .pdf" },
   { categoria: "avulsos", titulo: "Medley Vento do Espírito - Chegou o Avivamento - Amigo Espírito Santo - Adolescentes Kids", caminho: "Cifra/Louvores/Medley Vento do Espírito - Chegou o Avivamento - Amigo Espírito Santo - Adolescentes Kids.pdf" },
