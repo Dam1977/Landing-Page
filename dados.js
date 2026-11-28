@@ -122,7 +122,7 @@ const dadosCifras = [
   { categoria: "avulsos", titulo: "Medley Escudo, Planos de Deus, Sou Um Milagre", caminho: "Cifra/Louvores/Medley Escudo, Planos de Deus, Sou Um Milagre.pdf" },
   { categoria: "avulsos", titulo: "Medley João 20, Pra Sempre, Pq Ele Vive", caminho: "Cifra/Louvores/Medley João 20, Pra Sempre, Pq Ele Vive.pdf" },
   { categoria: "avulsos", titulo: "Medley Oxigênio, Ainda Tem Vida Ai, Jesus Venceu", caminho: "Cifra/Louvores/Medley Oxigênio + Ainda Tem Vida Ai + Jesus Venceu .pdf" },
-  { categoria: "avulsos", titulo: "Medley Vento do Espírito - Chegou o Avivamento - Amigo Espírito Santo - Adolescentes Kids", caminho: "Cifra/Louvores/Medley Vento do Espírito - Chegou o Avivamento - Amigo Espírito Santo - Adolescentes Kids.pdf" },
+  { categoria: "avulsos", titulo: "Medley Vento do Espírito, Chegou o Avivamento, Amigo Espírito Santo - Adolescentes Kids", caminho: "Cifra/Louvores/Medley Vento do Espírito - Chegou o Avivamento - Amigo Espírito Santo - Adolescentes Kids.pdf" },
   { categoria: "avulsos", titulo: "Medley Vinho e Pão, Vem Cear - Fernanda Brum", caminho: "Cifra/Louvores/Medley Vinho e Pão, Vem Cear - Fernanda Brum.pdf" },
   { categoria: "avulsos", titulo: "Medley Viverão, Ezequiel, Eu Navegarei - Grande Coral", caminho: "Cifra/Louvores/Medley Viverão, Ezequiel, Eu Navegarei - Grande Coral.pdf" },
   { categoria: "avulsos", titulo: "Medley Volta Logo Jesus-Irei Eu Pra Linda Cidade-Imagine-João Viu-Onde Está Aquele", caminho: "Cifra/Louvores/Medley Volta Logo Jesus-Irei Eu Pra Linda Cidade-Imagine-João Viu-Onde Está Aquele.pdf" },
