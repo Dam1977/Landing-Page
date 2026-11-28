@@ -47,8 +47,7 @@ const dadosPartituras = [
   { formato: "encore", titulo: "Vem Cantar Louvores", detalhe: "Grade", caminho: "Partitura/arquivo.enc/Vem Cantar Louvores - Grade.enc" },
   { formato: "encore", titulo: "Venho Te Louvar", detalhe: "Grade", caminho: "Partitura/arquivo.enc/Venho Te Louvar - Grade.enc" },
   { formato: "encore", titulo: "Visão do Céu", detalhe: "Grade", caminho: "Partitura/arquivo.enc/Visão do Céu - Grade.enc" },
-   { formato: "encore", titulo: "", detalhe: "", caminho: "Partitura/arquivo.enc/" },
-
+  
   // --- ARQUIVOS MUSESCORE (.mscz) ---
   { formato: "musescore", titulo: "Bondade de Deus", detalhe: "Cello", caminho: "Partitura/partitura.mscz/Bondade de Deus Cello.mscz" },
   { formato: "musescore", titulo: "Bondade de Deus", detalhe: "Clarinete", caminho: "Partitura/partitura.mscz/Bondade de Deus Clarinete.mscz" },
