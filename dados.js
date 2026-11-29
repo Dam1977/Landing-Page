@@ -66,7 +66,7 @@ const dadosPartituras = [
 
 const dadosCifras = [
   // --- HARPA CRISTÃ ---
-  { categoria: "harpa", titulo: "001 - Eu Te Louvo", caminho: "Cifra/Harpa Cristã/010.pdf" },
+  { categoria: "harpa", titulo: "010 - Eu Te Louvo", caminho: "Cifra/Harpa Cristã/010.pdf" },
   { categoria: "harpa", titulo: "012 - Vem Já Pecador", caminho: "Cifra/Harpa Cristã/012.pdf" },
   { categoria: "harpa", titulo: "015 - Conversão", caminho: "Cifra/Harpa Cristã/015.pdf" },
   { categoria: "harpa", titulo: "016 - Despertar Para o Trabalho", caminho: "Cifra/Harpa Cristã/016.pdf" },
