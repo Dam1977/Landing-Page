@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cifra e Partitura | Dam Musical</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <meta name="description"
+        content="Acesse cifras organizadas da Harpa Cristã e louvores, com transpositor de tom automático, dicas de execução e download em PDF.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="topo">
+        <div class="container">
+            <a href="index.html" class="logo">Dam Musical <span>| Respire Música</span></a>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="dicas.html">Dicas e Aulas</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container conteudo-principal">
+        <article id="conteudo-cifra">
+            <h1 id="cifra-titulo">Carregando cifra...</h1>
+            <p class="subtitulo" id="cifra-subtitulo"></p>
+
+            <!-- Bloco Editorial -->
+            <section class="intro-editorial">
+                <h2>Sobre o Hino e Dicas de Execução</h2>
+                <div id="cifra-sobre"></div>
+            </section>
+
+            <!-- Ferramentas Interativas -->
+            <div class="ferramentas-cifra">
+                <div class="info-tom">
+                    <span>Tom: <strong id="tom-atual">-</strong></span>
+                    <span>Compasso: <strong id="cifra-compasso">-</strong></span>
+                    <span>Nível: <strong id="cifra-nivel">-</strong></span>
+                </div>
+                <div class="controles">
+                    <button type="button" onclick="mudarTom(-1)" title="Diminuir meio tom">- ½ Tom</button>
+                    <button type="button" onclick="mudarTom(1)" title="Aumentar meio tom">+ ½ Tom</button>
+                    <button type="button" onclick="window.print()" class="btn-secundario">🖨️ Imprimir</button>
+                </div>
+            </div>
+
+            <!-- Cifra em Texto Indexável -->
+            <section class="area-cifra">
+                <pre id="cifra-texto"></pre>
+            </section>
+
+            <!-- Explicação Teórica -->
+            <section class="teoria-aplicada">
+                <h2>Observações de Teoria Aplicada</h2>
+                <ul id="cifra-teoria"></ul>
+            </section>
+
+            <!-- Área de Downloads -->
+            <section class="box-downloads">
+                <h3>📥 Baixar Material de Estudo</h3>
+                <p>Deseja estudar offline ou imprimir a partitura completa para seu instrumento?</p>
+                <div class="botoes-download">
+                    <a id="link-pdf" href="#" download class="btn-download pdf">📄 Baixar Partitura PDF</a>
+                    <a id="link-mscz" href="#" download class="btn-download mscz">🎼 Arquivo MuseScore (.mscz)</a>
+                    <a id="link-enc" href="#" download class="btn-download enc">🎹 Arquivo Encore (.enc)</a>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <div class="container">
+            <p>Copyright © Dam Musical 2026. Todos os direitos reservados.</p>
+            <div class="links-rodape">
+                <a href="sobre.html">Sobre Nós</a>
+                <a href="contato.html">Contato</a>
+                <a href="privacidade.html">Política de Privacidade</a>
+                <a href="termos.html">Termos de Uso</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrega o banco de cifras e a lógica -->
+    <script src="dados-cifras.js"></script>
+    <script>
+        function alinharCifrasPeloSublinhado(containerElement) {
+            if (!containerElement) return;
+            const linhas = containerElement.innerHTML.split('\n');
+
+            for (let i = 0; i < linhas.length - 1; i++) {
+                const linhaAcordes = linhas[i];
+                const linhaLetra = linhas[i + 1];
+
+                if (linhaAcordes.includes('<b>') && linhaLetra.includes('<u>')) {
+                    const textoAcordesLimpo = linhaAcordes.replace(/<\/?[^>]+(>|$)/g, '').trim();
+                    const acordes = textoAcordesLimpo.split(/\s+/);
+
+                    const posicoes = [];
+                    let textoSemTags = '';
+                    let dentroDeTag = false;
+
+                    for (let j = 0; j < linhaLetra.length; j++) {
+                        if (linhaLetra.slice(j, j + 3) === '<u>') {
+                            posicoes.push(textoSemTags.length);
+                            j += 2;
+                            continue;
+                        }
+                        if (linhaLetra[j] === '<') {
+                            dentroDeTag = true;
+                            continue;
+                        }
+                        if (linhaLetra[j] === '>') {
+                            dentroDeTag = false;
+                            continue;
+                        }
+                        if (!dentroDeTag) {
+                            textoSemTags += linhaLetra[j];
+                        }
+                    }
+
+                    if (posicoes.length > 0) {
+                        let novaLinhaAcordes = '';
+                        let cursor = 0;
+
+                        acordes.forEach((acorde, idx) => {
+                            const alvo = posicoes[idx] !== undefined ? posicoes[idx] : cursor + 2;
+                            const espacosNecessarios = Math.max(idx === 0 ? 0 : 1, alvo - cursor);
+                            novaLinhaAcordes += ' '.repeat(espacosNecessarios) + `<b>${acorde}</b>`;
+                            cursor += espacosNecessarios + acorde.length;
+                        });
+
+                        linhas[i] = novaLinhaAcordes;
+                    }
+                }
+            }
+
+            containerElement.innerHTML = linhas.join('\n');
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const idCifra = params.get("id") || "harpa-01";
+        const dados = bancoCifras[idCifra];
+
+        if (dados) {
+            document.title = `${dados.titulo} | Dam Musical`;
+            document.getElementById("cifra-titulo").textContent = dados.titulo;
+            document.getElementById("cifra-subtitulo").textContent = dados.subtitulo;
+            document.getElementById("cifra-sobre").innerHTML = dados.sobre;
+            document.getElementById("tom-atual").textContent = dados.tom;
+            document.getElementById("cifra-compasso").textContent = dados.compasso;
+            document.getElementById("cifra-nivel").textContent = dados.nivel;
+
+            const cifraEl = document.getElementById("cifra-texto");
+            cifraEl.innerHTML = dados.cifra;
+
+            // Alinha imediatamente ao abrir a página
+            alinharCifrasPeloSublinhado(cifraEl);
+
+            const listaTeoria = document.getElementById("cifra-teoria");
+            dados.teoria.forEach(item => {
+                const li = document.createElement("li");
+                li.innerHTML = item;
+                listaTeoria.appendChild(li);
+            });
+
+            const configurarBotao = (idBtn, url) => {
+                const btn = document.getElementById(idBtn);
+                if (url) {
+                    btn.href = url;
+                } else {
+                    btn.style.display = "none";
+                }
+            };
+
+            configurarBotao("link-pdf", dados.pdf);
+            configurarBotao("link-mscz", dados.mscz);
+            configurarBotao("link-enc", dados.enc);
+        } else {
+            document.getElementById("conteudo-cifra").innerHTML = "<h1>Cifra não encontrada</h1><p><a href='index.html'>Voltar para o início</a></p>";
+        }
+
+        // Transpositor de Tom Automático
+        const escala = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+        const bemolParaSustenido = { "Db": "C#", "Eb": "D#", "Gb": "F#", "Ab": "G#", "Bb": "A#" };
+
+        function transporNota(nota, semitons) {
+            const match = nota.match(/^[A-G][#b]?/);
+            if (!match) return nota;
+            let base = match[0];
+            let resto = nota.slice(base.length);
+            if (bemolParaSustenido[base]) base = bemolParaSustenido[base];
+            let idx = escala.indexOf(base);
+            if (idx === -1) return nota;
+            let novoIdx = (idx + semitons + 12) % 12;
+            return escala[novoIdx] + resto;
+        }
+
+        function mudarTom(semitons) {
+            const tomEl = document.getElementById("tom-atual");
+            tomEl.textContent = transporNota(tomEl.textContent.trim(), semitons);
+
+            document.querySelectorAll("#cifra-texto b").forEach(acordeEl => {
+                const texto = acordeEl.textContent.trim();
+                if (texto.startsWith("[")) return;
+
+                const temParenteses = texto.startsWith("(") && texto.endsWith(")");
+                const acordeLimpo = temParenteses ? texto.slice(1, -1) : texto;
+
+                const partes = acordeLimpo.split("/");
+                const transposto = partes.map(p => transporNota(p.trim(), semitons)).join("/");
+                acordeEl.textContent = temParenteses ? `(${transposto})` : transposto;
+            });
+
+            // Realinha após mudar o tom
+            alinharCifrasPeloSublinhado(document.getElementById("cifra-texto"));
+        }
+    </script>
+</body>
+
+</html>

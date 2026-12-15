@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cifras da Harpa Cristã e Louvores | Dam Musical</title>
+    <meta name="description"
+        content="Explore nossa biblioteca gratuita de cifras da Harpa Cristã e louvores evangélicos com transpositor de tom, dicas de execução e partituras para download.">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="topo">
+        <div class="container">
+            <a href="../index.html" class="logo">Dam Musical <span>| Respire Música</span></a>
+            <nav>
+                <a href="../index.html">Início</a>
+                <a href="../artigos/index.html">Dicas e Aulas</a>
+                <a href="../sobre.html">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container conteudo-principal">
+        <h1>🎸 Biblioteca de Cifras e Partituras</h1>
+        <p class="subtitulo">
+            Escolha um hino da Harpa Cristã ou louvor abaixo para acessar a letra cifrada, mudar o tom online e baixar a
+            partitura organizada.
+        </p>
+
+        <!-- Barra de Busca e Filtros -->
+        <section class="painel-busca">
+            <input type="text" id="campo-busca"
+                placeholder="Digite o nome ou número do hino (ex: Chuvas de Graça, 01)..." onkeyup="filtrarCifras()">
+
+            <div class="filtros-categoria">
+                <button class="btn-filtro ativo" onclick="selecionarCategoria('todas', this)">Todas</button>
+                <button class="btn-filtro" onclick="selecionarCategoria('harpa', this)">Harpa Cristã</button>
+                <button class="btn-filtro" onclick="selecionarCategoria('louvores', this)">Louvores Avulsos</button>
+            </div>
+        </section>
+
+        <!-- Contador de Resultados -->
+        <p id="contador-resultados" class="contador">Exibindo 4 cifras disponíveis</p>
+
+        <!-- Lista de Cifras (Links reais para o Google indexar) -->
+        <section id="lista-cifras" class="grid-cifras">
+
+            <a href="harpa-01-chuvas-de-graca.html" class="card-cifra" data-categoria="harpa">
+                <div class="card-topo">
+                    <span class="badge harpa">Harpa Cristã • Nº 01</span>
+                    <span class="tom-badge">Tom: G</span>
+                </div>
+                <h2>Chuvas de Graça</h2>
+                <p>Cifra simplificada, campo harmônico e partitura em PDF / MuseScore.</p>
+            </a>
+
+            <a href="harpa-02-saudosa-lembranca.html" class="card-cifra" data-categoria="harpa">
+                <div class="card-topo">
+                    <span class="badge harpa">Harpa Cristã • Nº 02</span>
+                    <span class="tom-badge">Tom: C</span>
+                </div>
+                <h2>Saudosa Lembrança</h2>
+                <p>Arranjo tradicional com dicas de dedilhado e inversão de acordes.</p>
+            </a>
+
+            <a href="harpa-15-conversao.html" class="card-cifra" data-categoria="harpa">
+                <div class="card-topo">
+                    <span class="badge harpa">Harpa Cristã • Nº 15</span>
+                    <span class="tom-badge">Tom: D</span>
+                </div>
+                <h2>Conversão</h2>
+                <p>Letra cifrada completa, ritmo de valsa e folha de partitura pronta.</p>
+            </a>
+
+            <a href="louvor-porque-ele-vive.html" class="card-cifra" data-categoria="louvores">
+                <div class="card-topo">
+                    <span class="badge louvor">Louvor Avulso</span>
+                    <span class="tom-badge">Tom: G</span>
+                </div>
+                <h2>Porque Ele Vive</h2>
+                <p>Cifra para violão e teclado com progressão harmônica detalhada.</p>
+            </a>
+
+        </section>
+
+        <!-- Mensagem caso não encontre nada -->
+        <div id="sem-resultados" class="aviso-vazio" style="display: none;">
+            <p>Nenhuma cifra encontrada com esse termo. Tente buscar por outra palavra ou número.</p>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <div class="container">
+            <p>Copyright © Dam Musical 2026. Todos os direitos reservados.</p>
+            <div class="links-rodape">
+                <a href="../sobre.html">Sobre Nós</a>
+                <a href="../contato.html">Contato</a>
+                <a href="../privacidade.html">Política de Privacidade</a>
+                <a href="../termos.html">Termos de Uso</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/busca-cifras.js"></script>
+</body>
+
+</html>

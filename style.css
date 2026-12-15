@@ -225,9 +225,24 @@ body {
 }
 
 .card-icon {
-  font-size: 2.5rem;
-  margin-bottom: 15px;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
 }
+
+.card:hover .card-icon {
+  background: #2563eb;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
 
 .card h3 {
   color: var(--cor-primaria);
@@ -239,6 +254,7 @@ body {
   margin-bottom: 25px;
   color: #64748b;
 }
+
 
 .btn-card {
   width: 100%;
@@ -263,6 +279,7 @@ body {
   background-color: var(--cor-destaque);
   border-color: var(--cor-destaque);
   color: var(--cor-branco);
+  padding: 12px 20px
 }
 
 .btn-card.primary:hover {
@@ -272,6 +289,396 @@ body {
 .btn-card-spaced {
   margin-top: 15px;
 }
+/* 1. Faz os 3 cards terem a mesma estrutura vertical */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 2. Iguala <button> e <a> no tamanho, fonte e alinhamento */
+.btn-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;          /* Mesma altura exata nos 3 botões */
+  padding: 0 20px;
+  font-family: inherit;  /* Corrige a fonte maior do <button> vs <a> */
+  font-size: 14px;       /* Mesmo tamanho de letra nos 3 */
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  box-sizing: border-box;
+  margin-top: auto;      /* Empurra os 3 botões para alinharem na base do card */
+}
+
+/* 3. Deixa o selo "Mais Procurado" flutuando no topo sem empurrar o ícone de Cifras */
+.badge-destaque {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* Cifras */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background-color: #f9fafb;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Cabeçalho */
+.topo {
+  background: #111827;
+  color: #fff;
+  padding: 16px 0;
+  margin-bottom: 32px;
+}
+
+.topo .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.logo span {
+  font-weight: 400;
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+.topo nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 0.95rem;
+}
+
+.topo nav a:hover {
+  color: #60a5fa;
+}
+
+/* Conteúdo Principal */
+.conteudo-principal {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 1.85rem;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  color: #6b7280;
+  margin-bottom: 24px;
+  font-size: 1.05rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: #1f2937;
+  margin: 24px 0 12px;
+}
+
+p {
+  margin-bottom: 14px;
+}
+
+/* Ferramentas da Cifra */
+.ferramentas-cifra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #f3f4f6;
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 24px 0 16px;
+}
+
+.info-tom span {
+  margin-right: 16px;
+  font-size: 0.95rem;
+}
+
+.controles button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-left: 6px;
+}
+
+.controles button:hover {
+  background: #1d4ed8;
+}
+
+.controles .btn-secundario {
+  background: #4b5563;
+}
+
+/* Área da Cifra */
+.area-cifra {
+  background: #fdfdfd;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+pre {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #111827;
+}
+
+pre b {
+  color: #d97706;
+  font-weight: 700;
+}
+
+/* Painel de Busca */
+.painel-busca {
+  background: #f3f4f6;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+#campo-busca {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  outline: none;
+}
+
+#campo-busca:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.filtros-categoria {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-filtro {
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-filtro:hover {
+  background: #e5e7eb;
+}
+
+.btn-filtro.ativo {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+.contador {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+/* Grid de Cards */
+.grid-cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Card Horizontal Compacto */
+.card-cifra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.card-cifra:hover {
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Miniatura arredondada à esquerda com o Tom */
+.card-thumb {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+/* Ajuste quando a miniatura for a imagem da Harpa */
+.card-thumb.thumb-img {
+  background: transparent;
+  padding: 2px;
+}
+
+
+/* Bloco de textos à direita */
+.card-info {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-info h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-info p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+/* Lista de Teoria */
+.teoria-aplicada ul {
+  margin-left: 20px;
+  margin-bottom: 24px;
+}
+
+.teoria-aplicada li {
+  margin-bottom: 8px;
+}
+
+/* Box de Downloads */
+.box-downloads {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 24px;
+  border-radius: 8px;
+  margin-top: 30px;
+}
+
+.botoes-download {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.btn-download {
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.btn-download.pdf { background: #dc2626; }
+.btn-download.mscz { background: #2563eb; }
+.btn-download.enc { background: #059669; }
+
+/* Rodapé */
+.rodape {
+  background: #111827;
+  color: #9ca3af;
+  padding: 24px 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.links-rodape {
+  margin-top: 10px;
+}
+
+.links-rodape a {
+  color: #d1d5db;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+@media print {
+  .topo, .ferramentas-cifra, .box-downloads, .rodape {
+    display: none;
+  }
+}
+
 
 /* 4. Família Projeto de Deus */
 .family {
@@ -289,18 +696,40 @@ body {
   margin-bottom: 40px;
 }
 
-.avatar-placeholder {
-  width: 80px;
-  height: 80px;
-  background-color: var(--cor-destaque);
+/* Foto nos cards da família */
+.avatar-familia {
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.8rem;
-  font-weight: 700;
-  flex-shrink: 0;
+  overflow: hidden;
+  margin: 0 auto 14px;
+  border: 2px solid #e2e8f0;
+  flex-shrink: 0; /* Impede que a foto fique oval/amassada */
 }
+
+/* Foto maior no bloco principal (David Messias) */
+.avatar-familia.avatar-principal {
+  width: 100px;
+  height: 100px;
+  margin: 0;
+  border: 3px solid #2563eb;
+}
+
+.avatar-familia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top; /* Mantém o rosto centralizado sem cortar a cabeça */
+}
+
+/* Ajuste no celular para centralizar a foto principal acima do texto */
+@media (max-width: 600px) {
+  .avatar-familia.avatar-principal {
+    margin: 0 auto 12px;
+  }
+}
+
+
 
 .author-info h3 {
   font-size: 1.4rem;
@@ -832,4 +1261,368 @@ blockquote {
     flex-wrap: wrap;
     justify-content: center;
   }
+}
+/* =========================================================
+   CORREÇÃO E ESTILOS DA PÁGINA INICIAL (ADICIONAR NO FINAL)
+   ========================================================= */
+
+body {
+  background-color: #ffffff;
+  color: #334155;
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Garante as cores corretas no Topo e Hero */
+.header {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.logo span {
+  color: #d97706;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+}
+
+.hero .badge {
+  background-color: rgba(217, 119, 6, 0.2);
+  color: #fbbf24;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+/* 4. Seção Família: Projeto de DEUS */
+.family {
+  padding: 80px 0;
+  background-color: #ffffff;
+  color: #334155;
+}
+
+.author-box {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background-color: #f8fafc;
+  border-left: 5px solid #d97706;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.avatar-placeholder {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #0f172a;
+  color: #fbbf24;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.author-info h3 {
+  color: #0f172a;
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.author-info .role {
+  display: inline-block;
+  color: #d97706;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.author-info blockquote {
+  color: #475569;
+  font-style: italic;
+  font-size: 0.98rem;
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.family-card {
+  background-color: #f8fafc;
+  padding: 25px 20px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.avatar-small {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.family-card h4 {
+  color: #0f172a;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.family-card p {
+  color: #475569;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-bottom: 14px;
+}
+
+.family-card span {
+  color: #d97706;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* 5. Chamada Final (CTA) */
+.cta-final {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 75px 0;
+}
+
+.cta-final h2 {
+  color: #ffffff;
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.cta-final p {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.btn-whatsapp-large {
+  background-color: #25d366;
+  color: #ffffff;
+  border: none;
+  padding: 16px 34px;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-whatsapp-large:hover {
+  background-color: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+/* 6. Rodapé */
+.footer {
+  background-color: #090d16;
+  color: #94a3b8;
+  padding: 30px 0;
+  font-size: 0.9rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #d97706;
+}
+
+/* Modais (Ocultos até clicar) e Botão Flutuante */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.75);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  color: #334155;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+}
+
+@media (max-width: 768px) {
+  .author-box {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .area-cifra u {
+  text-decoration-color: #e67e22; /* Mesma cor laranja dos acordes */
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Grade em 3 colunas no PC, 2 no tablet, 1 no celular */
+.cifras-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .cifras-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .cifras-grid { grid-template-columns: 1fr; }
+}
+
+/* Card Horizontal Compacto (Estilo Referência 1 no Tema Claro) */
+.cifra-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.cifra-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Miniatura arredondada à esquerda com o Tom */
+.cifra-thumb {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Textos alinhados à esquerda */
+.cifra-info {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cifra-titulo {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cifra-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
 }

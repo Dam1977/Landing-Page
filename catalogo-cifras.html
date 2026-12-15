@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Cifras | Dam Musical</title>
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="topo">
+        <div class="container">
+            <a href="index.html" class="logo">Dam Musical <span>| Respire Música</span></a>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="dicas.html">Dicas e Aulas</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container conteudo-principal">
+        <h1 style="color: #0f172a;">🎸 Catálogo de Cifras</h1>
+        <p class="subtitulo">Busque pelo número do hino, nome do louvor ou tonalidade:</p>
+
+        <!-- Painel de Busca -->
+        <div class="painel-busca">
+            <input type="text" id="campo-busca" onkeyup="filtrarCifras()"
+                placeholder="🔍 Ex: 300, Chuvas de Graça, Castelo Forte..." />
+        </div>
+
+        <p class="contador" id="contador-cifras">Carregando cifras...</p>
+
+        <!-- Grade de Cards preenchida automaticamente pelo dados-cifras.js -->
+        <div id="grid-cifras" class="grid-cifras"></div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <div class="container">
+            <p>Copyright © Dam Musical 2026. Todos os direitos reservados.</p>
+            <div class="links-rodape">
+                <a href="sobre.html">Sobre Nós</a>
+                <a href="contato.html">Contato</a>
+                <a href="privacidade.html">Política de Privacidade</a>
+                <a href="termos.html">Termos de Uso</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrega o banco de cifras e monta a lista -->
+    <script src="dados-cifras.js"></script>
+    <script>
+        const grid = document.getElementById("grid-cifras");
+        const contador = document.getElementById("contador-cifras");
+
+        function renderizarCifras(filtro = "") {
+            grid.innerHTML = "";
+            if (typeof bancoCifras === "undefined") {
+                contador.textContent = "Erro: arquivo dados-cifras.js não encontrado ou com erro de vírgula.";
+                return;
+            }
+
+            const termo = filtro.toLowerCase().trim();
+            const entradas = Object.entries(bancoCifras).filter(([id, item]) => {
+                return item.titulo.toLowerCase().includes(termo) ||
+                    item.tom.toLowerCase().includes(termo) ||
+                    id.toLowerCase().includes(termo);
+            });
+
+            contador.textContent = `${entradas.length} cifra(s) encontrada(s)`;
+
+            if (entradas.length === 0) {
+                grid.innerHTML = `<div class="aviso-vazio">Nenhuma cifra encontrada para "${filtro}".</div>`;
+                return;
+            }
+
+            entradas.forEach(([id, item]) => {
+                const partesTitulo = item.titulo.split(" — ");
+                const nomeMusica = partesTitulo[0];
+                const artistaOuCat = partesTitulo[1] ? partesTitulo[1] : item.categoria;
+
+                // Adiciona o Tom ao subtítulo para manter essa informação visível
+                const subtexto = `${artistaOuCat} • Tom: ${item.tom}`;
+
+                // Define qual miniatura usar (Harpa = imagem escura | Louvores = SVG azul vibrante)
+                const ehHarpa = item.categoria.toLowerCase().includes("harpa") || id.startsWith("harpa-");
+
+                const miniaturaHTML = ehHarpa
+                    ? `<img src="img/harpa-crista.avif" alt="Harpa Cristã" loading="lazy">`
+                    : `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://w3.org">
+                      <defs>
+                        <linearGradient id="bgAzul" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#2563eb"/>
+                          <stop offset="100%" stop-color="#1d4ed8"/>
+                        </linearGradient>
+                        <linearGradient id="ouro" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#fde047"/>
+                          <stop offset="100%" stop-color="#f59e0b"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="100" height="100" rx="18" fill="url(#bgAzul)"/>
+                      <circle cx="50" cy="40" r="28" fill="#ffffff" fill-opacity="0.1"/>
+                      <path d="M42 54V24l24-5v26M42 32l24-5" stroke="url(#ouro)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                      <circle cx="36" cy="54" r="6.5" fill="url(#ouro)"/>
+                      <circle cx="60" cy="49" r="6.5" fill="url(#ouro)"/>
+                      <text x="50" y="84" font-family="Arial, sans-serif" font-weight="900" font-size="14.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">LOUVORES</text>
+                    </svg>`;
+
+                const card = document.createElement("a");
+                card.href = `cifras.html?id=${id}`;
+                card.className = "card-cifra";
+                card.innerHTML = `
+          <div class="card-thumb thumb-img">
+            ${miniaturaHTML}
+          </div>
+          <div class="card-info">
+            <h2 title="${item.titulo}">${nomeMusica}</h2>
+            <p>${subtexto}</p>
+          </div>
+        `;
+
+                grid.appendChild(card);
+            });
+
+
+
+        }
+
+        function filtrarCifras() {
+            const texto = document.getElementById("campo-busca").value;
+            renderizarCifras(texto);
+        }
+
+        renderizarCifras();
+    </script>
+</body>
+
+</html>
