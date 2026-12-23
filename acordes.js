@@ -474,8 +474,75 @@ function extrairIndicesTeclado(textoTeclado) {
   return { baixo, acorde };
 }
 
-function gerarSvgTeclado(textoTeclado) {
-  const { baixo, acorde } = extrairIndicesTeclado(textoTeclado);
+function gerarTextoTecladoPorCifra(nomeAcorde) {
+  if (!nomeAcorde) return "";
+  const mapa = {
+    C: 0,
+    "C#": 1,
+    Db: 1,
+    D: 2,
+    "D#": 3,
+    Eb: 3,
+    E: 4,
+    F: 5,
+    "F#": 6,
+    Gb: 6,
+    G: 7,
+    "G#": 8,
+    Ab: 8,
+    A: 9,
+    "A#": 10,
+    Bb: 10,
+    B: 11,
+  };
+  const nomes = [
+    "Dó",
+    "Dó#",
+    "Ré",
+    "Ré#",
+    "Mi",
+    "Fá",
+    "Fá#",
+    "Sol",
+    "Sol#",
+    "Lá",
+    "Lá#",
+    "Si",
+  ];
+
+  const [corpo, baixoStr] = nomeAcorde.trim().split("/");
+  const match = corpo.match(/^([A-G][#b]?)(.*)$/);
+  if (!match) return "";
+
+  const tonica = mapa[match[1]];
+  const suf = match[2];
+  if (tonica === undefined) return "";
+
+  let intervalos = Array.of(0, 4, 7);
+  if (/^(dim|°)/.test(suf)) intervalos = Array.of(0, 3, 6);
+  else if (/^m7\(b5\)|^ø/.test(suf)) intervalos = Array.of(0, 3, 6, 10);
+  else if (/^m(?!aj)/.test(suf)) intervalos = Array.of(0, 3, 7);
+  else if (/^sus4/.test(suf)) intervalos = Array.of(0, 5, 7);
+  else if (/^sus2/.test(suf)) intervalos = Array.of(0, 2, 7);
+  else if (/^aug|\+/.test(suf)) intervalos = Array.of(0, 4, 8);
+
+  if (/7M|maj7/.test(suf)) intervalos.push(11);
+  else if (/7/.test(suf) && !intervalos.includes(10)) intervalos.push(10);
+  if (/9/.test(suf)) intervalos.push(14);
+
+  const notas = intervalos.map((i) => nomes[(tonica + i) % 12]).join(" - ");
+  const baixoMatch = baixoStr?.match(/^([A-G][#b]?)/);
+  if (baixoMatch && mapa[baixoMatch[1]] !== undefined) {
+    return `${nomes[mapa[baixoMatch[1]]]} / ${notas}`;
+  }
+  return notas;
+}
+
+function gerarSvgTeclado(textoTeclado, nomeAcorde = "") {
+  const entrada = textoTeclado || gerarTextoTecladoPorCifra(nomeAcorde);
+  if (!entrada) return "";
+
+  const { baixo, acorde } = extrairIndicesTeclado(entrada);
   const larguraBranca = 16;
   const alturaBranca = 58;
   const larguraPreta = 10;
@@ -512,7 +579,7 @@ function gerarSvgTeclado(textoTeclado) {
   }
 
   return `
-    <svg class="svg-teclado" viewBox="0 0 ${larguraTotal} ${alturaBranca}" role="img" aria-label="Teclado para ${textoTeclado}">
+    <svg class="svg-teclado" viewBox="0 0 ${larguraTotal} ${alturaBranca}" role="img" aria-label="Teclado para ${entrada}">
       ${brancasHtml}
       ${pretasHtml}
     </svg>
@@ -628,20 +695,28 @@ function injetarEstilosAcordes() {
   const style = document.createElement("style");
   style.id = "estilos-acordes-auto";
   style.textContent = `
-    .acordes-musica { margin: 2rem 0; padding: 1.5rem; border-radius: 12px; background: #141821; color: #f1f5f9; }
-    .acordes-musica h2 { margin: 0 0 0.75rem; font-size: 1.3rem; color: #f8fafc !important; }
-    .abas-instrumento { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
-    .aba-inst { padding: 0.5rem 1rem; border: 1px solid #334155; border-radius: 8px; background: transparent; color: #cbd5e1; cursor: pointer; font-weight: 600; }
+        .acordes-musica { margin: 1.5rem 0; padding: 1rem; border-radius: 12px; background: #141821; color: #f1f5f9; }
+    .acordes-musica h2 { margin: 0 0 0.65rem; font-size: 1.15rem; color: #f8fafc !important; }
+    .abas-instrumento { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
+    .aba-inst { padding: 0.4rem 0.85rem; border: 1px solid #334155; border-radius: 8px; background: transparent; color: #cbd5e1; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
     .aba-inst.ativa { background: #2563eb; border-color: #2563eb; color: #ffffff; }
-        .grade-acordes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 260px)); gap: 0.9rem; }
-    .card-acorde { padding: 0.9rem 1rem; border-radius: 10px; background: #1e293b; border: 1px solid #334155; display: flex; flex-direction: column; }
-    .card-acorde h3 { margin: 0 0 0.35rem; font-size: 1.15rem; color: #93c5fd !important; }
-    .card-acorde p { margin: 0.25rem 0; font-size: 0.9rem; line-height: 1.45; color: #e2e8f0; }
-    .svg-teclado { width: 100%; height: auto; margin-top: auto; padding-top: 0.75rem; display: block; border-radius: 4px; }
-    .svg-braco { width: 100%; max-width: 145px; height: auto; margin: auto auto 0; padding-top: 0.75rem; display: block; }
+    .grade-acordes { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .card-acorde { flex: 0 0 84px; min-width: 0; padding: 6px 4px; border-radius: 8px; background: #1e293b; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; text-align: center; scroll-snap-align: start; }
+    .card-acorde:has(.svg-teclado) { flex: 0 0 124px; padding: 6px; }
+    .card-acorde h3 { margin: 0 0 4px; font-size: 0.85rem; line-height: 1.1; color: #93c5fd !important; }
+    .card-acorde p { display: none; }
+    .card-acorde p.sem-diagrama { display: block; font-size: 0.7rem; line-height: 1.25; color: #cbd5e1; margin-top: 2px; }
+    .svg-braco { width: 68px; max-width: 68px; height: auto; margin: 0 auto; padding-top: 0; display: block; }
+    .svg-teclado { width: 100%; height: auto; margin: 0 auto; padding-top: 0; display: block; border-radius: 4px; }
+    .acordes-musica:has(.aba-inst.ativa[data-inst="ukulele"]) .card-acorde { flex: 0 0 68px; padding: 5px 3px; }
+    .acordes-musica:has(.aba-inst.ativa[data-inst="ukulele"]) .svg-braco { width: 50px; max-width: 50px; }
+    @media (min-width: 768px) {
+      .grade-acordes { flex-wrap: wrap; overflow-x: visible; }
+    }
 `;
   document.head.appendChild(style);
 }
+
 function detectarAcordesNaTela() {
   const encontrados = new Array();
   const area =
@@ -727,22 +802,33 @@ function atualizarAcordesNaTela() {
 
   grade.innerHTML = acordes
     .map((nome) => {
-      const a = DICIONARIO_ACORDES[nome];
+      const a = DICIONARIO_ACORDES[nome] || {};
+      const valorInst = a[instrumentoSelecionado];
       let diagrama = "";
-      if (instrumentoSelecionado === "teclado") {
-        diagrama = gerarSvgTeclado(a.teclado);
-      } else if (instrumentoSelecionado === "violao") {
-        diagrama = gerarSvgBraco(a.violao, 6);
-      } else if (instrumentoSelecionado === "ukulele") {
-        diagrama = gerarSvgBraco(a.ukulele, 4);
+
+      try {
+        if (instrumentoSelecionado === "teclado") {
+          diagrama = gerarSvgTeclado(valorInst || a.notas, nome);
+        } else if (instrumentoSelecionado === "violao" && valorInst) {
+          diagrama = gerarSvgBraco(valorInst, 6);
+        } else if (instrumentoSelecionado === "ukulele" && valorInst) {
+          diagrama = gerarSvgBraco(valorInst, 4);
+        }
+      } catch (e) {
+        diagrama = "";
       }
+
+      const fallback = !diagrama
+        ? `<p class="sem-diagrama">${valorInst || a.notas || "Sem diagrama"}</p>`
+        : "";
 
       return `
         <article class="card-acorde">
           <h3>${nome}</h3>
-          <p><strong>Formação:</strong> ${a.notas}</p>
-          <p><strong>${rotulos[instrumentoSelecionado]}:</strong> ${a[instrumentoSelecionado]}</p>
+          ${a.notas ? `<p><strong>Formação:</strong> ${a.notas}</p>` : ""}
+          ${valorInst ? `<p><strong>${rotulos[instrumentoSelecionado]}:</strong> ${valorInst}</p>` : ""}
           ${diagrama}
+          ${fallback}
         </article>
       `;
     })
