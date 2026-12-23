@@ -6,9 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cifra e Partitura | Dam Musical</title>
     <link rel="icon" type="image/png" href="img/favicon.png">
+    <link id="link-canonical" rel="canonical" href="https://dammusical.com.br">
     <meta name="description"
         content="Acesse cifras organizadas da Harpa Cristã e louvores, com transpositor de tom automático, dicas de execução e download em PDF.">
     <link rel="stylesheet" href="style.css">
+    <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -17,8 +19,9 @@
     <header class="topo">
         <div class="container">
             <a href="index.html" class="logo">Dam Musical <span>| Respire Música</span></a>
-            <nav>
+            <nav aria-label="Navegação principal">
                 <a href="index.html">Início</a>
+                <a href="catalogo-cifras.html">Cifras</a>
                 <a href="dicas.html">Dicas e Aulas</a>
                 <a href="sobre.html">Sobre</a>
             </nav>
@@ -27,13 +30,21 @@
 
     <main class="container conteudo-principal">
         <article id="conteudo-cifra">
-            <h1 id="cifra-titulo">Carregando cifra...</h1>
-            <p class="subtitulo" id="cifra-subtitulo"></p>
+            <h1 id="cifra-titulo">Cifras da Harpa Cristã e Louvores</h1>
+            <p class="subtitulo" id="cifra-subtitulo">
+                Cifra organizada para violão, teclado e acompanhamento congregacional com ajuste de tonalidade em tempo
+                real.
+            </p>
 
             <!-- Bloco Editorial -->
             <section class="intro-editorial">
                 <h2>Sobre o Hino e Dicas de Execução</h2>
-                <div id="cifra-sobre"></div>
+                <div id="cifra-sobre">
+                    <p>
+                        Use os botões de transposição abaixo para adaptar o tom à extensão vocal da congregação
+                        e confira as observações de teoria aplicada antes do ensaio.
+                    </p>
+                </div>
             </section>
 
             <!-- Ferramentas Interativas -->
@@ -59,11 +70,16 @@
             <section class="teoria-aplicada">
                 <h2>Observações de Teoria Aplicada</h2>
                 <ul id="cifra-teoria"></ul>
+                <p style="margin-top: 12px; line-height: 1.7;">
+                    Ao transpor com <strong>- ½ Tom</strong> ou <strong>+ ½ Tom</strong>, acordes com barra
+                    (como baixo invertido) mudam tanto o acorde principal quanto a nota do baixo, preservando o
+                    encadeamento harmônico no violão, teclado e contrabaixo.
+                </p>
             </section>
 
             <!-- Área de Downloads -->
             <section class="box-downloads">
-                <h3>📥 Baixar Material de Estudo</h3>
+                <h2>📥 Baixar Material de Estudo</h2>
                 <p>Deseja estudar offline ou imprimir a partitura completa para seu instrumento?</p>
                 <div class="botoes-download">
                     <a id="link-pdf" href="#" download class="btn-download pdf">📄 Baixar Partitura PDF</a>
@@ -86,7 +102,6 @@
             </div>
         </div>
     </footer>
-
     <!-- Carrega o banco de cifras e a lógica -->
     <script src="dados-cifras.js"></script>
     <script>
@@ -146,10 +161,11 @@
 
         const params = new URLSearchParams(window.location.search);
         const idCifra = params.get("id") || "harpa-01";
-        const dados = bancoCifras[idCifra];
+        const dados = typeof bancoCifras !== "undefined" ? bancoCifras[idCifra] : null;
 
         if (dados) {
             document.title = `${dados.titulo} | Dam Musical`;
+            document.getElementById("link-canonical").href = `https://dammusical.com.br{encodeURIComponent(idCifra)}`;
             document.getElementById("cifra-titulo").textContent = dados.titulo;
             document.getElementById("cifra-subtitulo").textContent = dados.subtitulo;
             document.getElementById("cifra-sobre").innerHTML = dados.sobre;
@@ -159,8 +175,6 @@
 
             const cifraEl = document.getElementById("cifra-texto");
             cifraEl.innerHTML = dados.cifra;
-
-            // Alinha imediatamente ao abrir a página
             alinharCifrasPeloSublinhado(cifraEl);
 
             const listaTeoria = document.getElementById("cifra-teoria");
@@ -183,10 +197,14 @@
             configurarBotao("link-mscz", dados.mscz);
             configurarBotao("link-enc", dados.enc);
         } else {
-            document.getElementById("conteudo-cifra").innerHTML = "<h1>Cifra não encontrada</h1><p><a href='index.html'>Voltar para o início</a></p>";
+            const metaRobots = document.createElement("meta");
+            metaRobots.name = "robots";
+            metaRobots.content = "noindex, follow";
+            document.head.appendChild(metaRobots);
+            document.getElementById("conteudo-cifra").innerHTML =
+                "<h1>Cifra não encontrada</h1><p><a href='catalogo-cifras.html'>Voltar para o catálogo de cifras</a></p>";
         }
 
-        // Transpositor de Tom Automático
         const escala = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
         const bemolParaSustenido = { "Db": "C#", "Eb": "D#", "Gb": "F#", "Ab": "G#", "Bb": "A#" };
 
@@ -218,10 +236,11 @@
                 acordeEl.textContent = temParenteses ? `(${transposto})` : transposto;
             });
 
-            // Realinha após mudar o tom
             alinharCifrasPeloSublinhado(document.getElementById("cifra-texto"));
         }
     </script>
+    <script src="acordes.js"></script>
+
 </body>
 
 </html>

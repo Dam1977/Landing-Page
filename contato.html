@@ -1,128 +1,137 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contato | Dam Musical</title>
-    <link rel="stylesheet" href="style.css" />
-    <link href="https://googleapis.com" rel="stylesheet" />
-    <!-- COLE AQUI O CÓDIGO COMPLETO DO GOOGLE ADSENSE -->
-   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2969572419687710"
-     crossorigin="anonymous"></script>
-  </head>
-  <body>
-    <header class="header">
-      <div class="container header-content">
-        <a href="index.html" class="logo">Dam <span>Musical</span></a>
-        <nav style="display: flex; gap: 15px; align-items: center;">
-          <a href="index.html" style="text-decoration: none; color: inherit; font-weight: 600;">Início</a>
-          <a href="dicas.html" style="text-decoration: none; color: inherit; font-weight: 600;">Dicas e Aulas</a>
-          <a href="sobre.html" style="text-decoration: none; color: inherit; font-weight: 600;">Sobre</a>
-          <a href="contato.html" style="text-decoration: none; color: inherit; font-weight: 600;">Contato</a>
-        </nav>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Fale com o Dam Musical para tirar dúvidas sobre apostilas em PDF, sugerir partituras em Encore ou MuseScore ou enviar comentários." />
+  <title>Contato | Dam Musical</title>
+  <link rel="stylesheet" href="style.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2969572419687710"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">Dam <span>Musical</span></a>
+      <nav aria-label="Navegação principal" style="display: flex; gap: 15px; align-items: center;">
+        <a href="index.html" style="text-decoration: none; color: inherit; font-weight: 600;">Início</a>
+        <a href="catalogo-cifras.html" style="text-decoration: none; color: inherit; font-weight: 600;">Cifras</a>
+        <a href="dicas.html" style="text-decoration: none; color: inherit; font-weight: 600;">Dicas e Aulas</a>
+        <a href="sobre.html" style="text-decoration: none; color: inherit; font-weight: 600;">Sobre</a>
+        <a href="contato.html" style="text-decoration: none; color: inherit; font-weight: 600;">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 60px 20px; max-width: 750px; line-height: 1.8;">
+    <h1>Entre em Contato</h1>
+    <p style="margin-top: 10px;">
+      Tem alguma dúvida sobre as apostilas, sugestões de partituras ou deseja enviar uma mensagem para a equipe do
+      <strong>Dam Musical</strong>? Preencha o formulário abaixo ou utilize nossos canais diretos.
+    </p>
+
+    <form id="formContato" style="margin-top: 25px; display: flex; flex-direction: column; gap: 15px;">
+      <input type="hidden" name="access_key" value="3278a9a9-825f-4879-a9dd-4e61d0b9ac4d" />
+      <input type="hidden" name="subject" value="Nova mensagem do site Dam Musical" />
+      <input type="hidden" name="from_name" value="Dam Musical" />
+
+      <div>
+        <label for="nome" style="display: block; font-weight: 600; margin-bottom: 5px;">Seu Nome:</label>
+        <input type="text" id="nome" name="name" required placeholder="Digite seu nome completo"
+          style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;" />
       </div>
-    </header>
 
-    <main class="container" style="padding: 60px 20px; max-width: 750px; line-height: 1.8;">
-      <h1>Entre em Contato</h1>
-      <p style="margin-top: 10px;">
-        Tem alguma dúvida sobre as apostilas, sugestões de partituras ou deseja enviar uma mensagem para a equipe do <strong>Dam Musical</strong>? Preencha o formulário abaixo ou utilize nossos canais diretos.
-      </p>
-
-      <form id="formContato" style="margin-top: 25px; display: flex; flex-direction: column; gap: 15px;">
-        <input type="hidden" name="access_key" value="3278a9a9-825f-4879-a9dd-4e61d0b9ac4d" />
-        <input type="hidden" name="subject" value="Nova mensagem do site Dam Musical" />
-        <input type="hidden" name="from_name" value="Dam Musical" />
-
-        <div>
-          <label for="nome" style="display: block; font-weight: 600; margin-bottom: 5px;">Seu Nome:</label>
-          <input type="text" id="nome" name="name" required placeholder="Digite seu nome completo" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;" />
-        </div>
-
-        <div>
-          <label for="email" style="display: block; font-weight: 600; margin-bottom: 5px;">Seu E-mail:</label>
-          <input type="email" id="email" name="email" required placeholder="seuemail@exemplo.com" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;" />
-        </div>
-
-        <div>
-          <label for="assunto" style="display: block; font-weight: 600; margin-bottom: 5px;">Assunto:</label>
-          <input type="text" id="assunto" name="assunto" required placeholder="Ex: Dúvida sobre a Apostila PDF" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;" />
-        </div>
-
-        <div>
-          <label for="mensagem" style="display: block; font-weight: 600; margin-bottom: 5px;">Mensagem:</label>
-          <textarea id="mensagem" name="message" rows="5" required placeholder="Escreva sua mensagem aqui..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;"></textarea>
-        </div>
-
-        <button type="submit" id="btnEnviar" class="btn-primary" style="border: none; cursor: pointer; font-size: 1rem;">
-          Enviar Mensagem
-        </button>
-
-        <!-- Aviso de confirmação na própria página -->
-        <div id="statusEnvio" style="display: none; padding: 15px; border-radius: 8px; font-weight: 600; text-align: center;"></div>
-      </form>
-
-      <div style="margin-top: 40px; padding: 20px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
-        <h3>Outros Canais de Atendimento</h3>
-        <p style="margin-top: 8px;"><strong>E-mail Direto:</strong> davgabfe@gmail.com</p>
-        <p><strong>WhatsApp Direto:</strong> Atendimento rápido para dúvidas sobre materiais de estudo.</p>
-        <p><strong>Tempo médio de resposta:</strong> Até 24 horas úteis.</p>
+      <div>
+        <label for="email" style="display: block; font-weight: 600; margin-bottom: 5px;">Seu E-mail:</label>
+        <input type="email" id="email" name="email" required placeholder="seuemail@exemplo.com"
+          style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;" />
       </div>
-    </main>
 
-    <footer class="footer">
-      <div class="container footer-content">
-        <p>Copyright © Dam Musical 2026. Todos os direitos reservados.</p>
-        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-          <a href="index.html">Início</a>
-          <a href="dicas.html">Dicas e Aulas</a>
-          <a href="sobre.html">Sobre Nós</a>
-          <a href="contato.html">Contato</a>
-          <a href="privacidade.html">Política de Privacidade</a>
-          <a href="termos.html">Termos de Uso</a>
-        </div>
+      <div>
+        <label for="assunto" style="display: block; font-weight: 600; margin-bottom: 5px;">Assunto:</label>
+        <input type="text" id="assunto" name="assunto" required placeholder="Ex: Dúvida sobre a Apostila PDF"
+          style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;" />
       </div>
-    </footer>
 
-    <script>
-      const form = document.getElementById("formContato");
-      const btnEnviar = document.getElementById("btnEnviar");
-      const statusEnvio = document.getElementById("statusEnvio");
+      <div>
+        <label for="mensagem" style="display: block; font-weight: 600; margin-bottom: 5px;">Mensagem:</label>
+        <textarea id="mensagem" name="message" rows="5" required placeholder="Escreva sua mensagem aqui..."
+          style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;"></textarea>
+      </div>
 
-      form.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        btnEnviar.disabled = true;
-        btnEnviar.textContent = "Enviando...";
-        statusEnvio.style.display = "none";
+      <button type="submit" id="btnEnviar" class="btn-primary" style="border: none; cursor: pointer; font-size: 1rem;">
+        Enviar Mensagem
+      </button>
 
-        const dados = new FormData(form);
+      <div id="statusEnvio" role="status" aria-live="polite"
+        style="display: none; padding: 15px; border-radius: 8px; font-weight: 600; text-align: center;"></div>
+    </form>
 
-        try {
-          const resposta = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            body: dados
-          });
-          const resultado = await resposta.json();
+    <div style="margin-top: 40px; padding: 20px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
+      <h2>Outros Canais de Atendimento</h2>
+      <p style="margin-top: 8px;"><strong>E-mail Direto:</strong> davgabfe@gmail.com</p>
+      <p><strong>WhatsApp Direto:</strong> Atendimento rápido para dúvidas sobre materiais de estudo.</p>
+      <p><strong>Tempo médio de resposta:</strong> Até 24 horas úteis.</p>
+    </div>
+  </main>
 
-          if (resultado.success) {
-            statusEnvio.style.display = "block";
-            statusEnvio.style.backgroundColor = "#dcfce7";
-            statusEnvio.style.color = "#166534";
-            statusEnvio.textContent = "✅ Mensagem enviada com sucesso! Em breve entraremos em contato.";
-            form.reset();
-          } else {
-            throw new Error("Falha no envio");
-          }
-        } catch (erro) {
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>Copyright © Dam Musical 2026. Todos os direitos reservados.</p>
+      <div class="footer-links" style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <a href="index.html">Início</a>
+        <a href="dicas.html">Dicas e Aulas</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="contato.html">Contato</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos de Uso</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("formContato");
+    const btnEnviar = document.getElementById("btnEnviar");
+    const statusEnvio = document.getElementById("statusEnvio");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Enviando...";
+      statusEnvio.style.display = "none";
+
+      const dados = new FormData(form);
+
+      try {
+        const resposta = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: dados
+        });
+        const resultado = await resposta.json();
+
+        if (resultado.success) {
           statusEnvio.style.display = "block";
-          statusEnvio.style.backgroundColor = "#fee2e2";
-          statusEnvio.style.color = "#991b1b";
-          statusEnvio.textContent = "❌ Não foi possível enviar agora. Tente novamente ou chame no WhatsApp.";
-        } finally {
-          btnEnviar.disabled = false;
-          btnEnviar.textContent = "Enviar Mensagem";
+          statusEnvio.style.backgroundColor = "#dcfce7";
+          statusEnvio.style.color = "#166534";
+          statusEnvio.textContent = "✅ Mensagem enviada com sucesso! Em breve entraremos em contato.";
+          form.reset();
+        } else {
+          throw new Error("Falha no envio");
         }
-      });
-    </script>
-  </body>
+      } catch (erro) {
+        statusEnvio.style.display = "block";
+        statusEnvio.style.backgroundColor = "#fee2e2";
+        statusEnvio.style.color = "#991b1b";
+        statusEnvio.textContent = "❌ Não foi possível enviar agora. Tente novamente ou chame no WhatsApp.";
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Enviar Mensagem";
+      }
+    });
+  </script>
+</body>
+
 </html>

@@ -8,6 +8,8 @@
     <meta name="description"
         content="Explore nossa biblioteca gratuita de cifras da Harpa Cristã e louvores evangélicos com transpositor de tom, dicas de execução e partituras para download.">
     <link rel="stylesheet" href="/style.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2969572419687710"
+        crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -16,9 +18,9 @@
     <header class="topo">
         <div class="container">
             <a href="../index.html" class="logo">Dam Musical <span>| Respire Música</span></a>
-            <nav>
+            <nav aria-label="Navegação principal">
                 <a href="../index.html">Início</a>
-                <a href="../artigos/index.html">Dicas e Aulas</a>
+                <a href="../dicas.html">Dicas e Aulas</a>
                 <a href="../sobre.html">Sobre</a>
             </nav>
         </div>
@@ -33,13 +35,16 @@
 
         <!-- Barra de Busca e Filtros -->
         <section class="painel-busca">
-            <input type="text" id="campo-busca"
+            <input type="text" id="campo-busca" aria-label="Buscar cifra por nome ou número do hino"
                 placeholder="Digite o nome ou número do hino (ex: Chuvas de Graça, 01)..." onkeyup="filtrarCifras()">
 
             <div class="filtros-categoria">
-                <button class="btn-filtro ativo" onclick="selecionarCategoria('todas', this)">Todas</button>
-                <button class="btn-filtro" onclick="selecionarCategoria('harpa', this)">Harpa Cristã</button>
-                <button class="btn-filtro" onclick="selecionarCategoria('louvores', this)">Louvores Avulsos</button>
+                <button type="button" class="btn-filtro ativo"
+                    onclick="selecionarCategoria('todas', this)">Todas</button>
+                <button type="button" class="btn-filtro" onclick="selecionarCategoria('harpa', this)">Harpa
+                    Cristã</button>
+                <button type="button" class="btn-filtro" onclick="selecionarCategoria('louvores', this)">Louvores
+                    Avulsos</button>
             </div>
         </section>
 
@@ -91,6 +96,23 @@
         <div id="sem-resultados" class="aviso-vazio" style="display: none;">
             <p>Nenhuma cifra encontrada com esse termo. Tente buscar por outra palavra ou número.</p>
         </div>
+
+        <article style="margin-top: 2.5rem; max-width: 820px; line-height: 1.75;">
+            <h2>Como preparar os hinos da Harpa Cristã para o culto</h2>
+            <p>
+                Antes do ensaio, teste se o tom indicado fica confortável tanto para as
+                vozes mais graves quanto para as mais agudas da congregação. Quando o
+                refrão exigir esforço excessivo, desça um tom inteiro (por exemplo, de
+                <strong>D</strong> para <strong>C</strong> ou de <strong>G</strong> para
+                <strong>F</strong>) usando o transpositor da página do hino.
+            </p>
+            <p>
+                Nos hinos tradicionais em compasso ternário (3/4), como <em>Conversão</em>,
+                mantenha o primeiro tempo mais apoiado no baixo e deixe os tempos dois e
+                três mais leves. Se houver teclado e violão juntos, combine quem faz as
+                inversões de baixo para deixar a harmonia limpa e fácil de acompanhar.
+            </p>
+        </article>
 
     </main>
 

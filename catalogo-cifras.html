@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Catálogo de cifras da Harpa Cristã e louvores do Dam Musical. Busque por número, nome do hino ou tonalidade para ensaios e cultos.">
     <title>Catálogo de Cifras | Dam Musical</title>
     <link rel="stylesheet" href="style.css">
     <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
@@ -15,8 +17,9 @@
     <header class="topo">
         <div class="container">
             <a href="index.html" class="logo">Dam Musical <span>| Respire Música</span></a>
-            <nav>
+            <nav aria-label="Navegação principal">
                 <a href="index.html">Início</a>
+                <a href="catalogo-cifras.html">Cifras</a>
                 <a href="dicas.html">Dicas e Aulas</a>
                 <a href="sobre.html">Sobre</a>
             </nav>
@@ -29,14 +32,30 @@
 
         <!-- Painel de Busca -->
         <div class="painel-busca">
-            <input type="text" id="campo-busca" onkeyup="filtrarCifras()"
-                placeholder="🔍 Ex: 300, Chuvas de Graça, Castelo Forte..." />
+            <input type="text" id="campo-busca" aria-label="Buscar cifra por número, nome ou tom"
+                onkeyup="filtrarCifras()" placeholder="🔍 Ex: 300, Chuvas de Graça, Castelo Forte..." />
         </div>
 
         <p class="contador" id="contador-cifras">Carregando cifras...</p>
 
         <!-- Grade de Cards preenchida automaticamente pelo dados-cifras.js -->
         <div id="grid-cifras" class="grid-cifras"></div>
+
+        <article style="margin-top: 2.5rem; max-width: 820px; line-height: 1.75;">
+            <h2>Como usar o catálogo de cifras nos ensaios e cultos</h2>
+            <p>
+                Você pode digitar o número do hino da Harpa Cristã, parte do título ou
+                a cifra da tonalidade (como <strong>C</strong>, <strong>D</strong> ou
+                <strong>G</strong>) para filtrar o repertório na hora. Ao abrir cada
+                card, confira os acordes principais antes de começar a cantar.
+            </p>
+            <p>
+                Se a melodia ficar aguda demais para a congregação, prefira baixar um
+                tom inteiro e revisar as trocas de acordes mais rápidas com o
+                metrônomo. Para reforçar leitura e harmonia, consulte também os guias
+                da página de <a href="dicas.html">Dicas e Aulas</a>.
+            </p>
+        </article>
     </main>
 
     <!-- Rodapé -->
@@ -83,31 +102,27 @@
                 const partesTitulo = item.titulo.split(" — ");
                 const nomeMusica = partesTitulo[0];
                 const artistaOuCat = partesTitulo[1] ? partesTitulo[1] : item.categoria;
-
-                // Adiciona o Tom ao subtítulo para manter essa informação visível
                 const subtexto = `${artistaOuCat} • Tom: ${item.tom}`;
-
-                // Define qual miniatura usar (Harpa = imagem escura | Louvores = SVG azul vibrante)
                 const ehHarpa = item.categoria.toLowerCase().includes("harpa") || id.startsWith("harpa-");
 
                 const miniaturaHTML = ehHarpa
                     ? `<img src="img/harpa-crista.avif" alt="Harpa Cristã" loading="lazy">`
-                    : `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://w3.org">
+                    : `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://w3.org" aria-hidden="true">
                       <defs>
-                        <linearGradient id="bgAzul" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="bgAzul-${id}" x1="0%" y1="0%" x2="100%" y2="100%">
                           <stop offset="0%" stop-color="#2563eb"/>
                           <stop offset="100%" stop-color="#1d4ed8"/>
                         </linearGradient>
-                        <linearGradient id="ouro" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="ouro-${id}" x1="0%" y1="0%" x2="100%" y2="100%">
                           <stop offset="0%" stop-color="#fde047"/>
                           <stop offset="100%" stop-color="#f59e0b"/>
                         </linearGradient>
                       </defs>
-                      <rect width="100" height="100" rx="18" fill="url(#bgAzul)"/>
+                      <rect width="100" height="100" rx="18" fill="url(#bgAzul-${id})"/>
                       <circle cx="50" cy="40" r="28" fill="#ffffff" fill-opacity="0.1"/>
-                      <path d="M42 54V24l24-5v26M42 32l24-5" stroke="url(#ouro)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                      <circle cx="36" cy="54" r="6.5" fill="url(#ouro)"/>
-                      <circle cx="60" cy="49" r="6.5" fill="url(#ouro)"/>
+                      <path d="M42 54V24l24-5v26M42 32l24-5" stroke="url(#ouro-${id})" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                      <circle cx="36" cy="54" r="6.5" fill="url(#ouro-${id})"/>
+                      <circle cx="60" cy="49" r="6.5" fill="url(#ouro-${id})"/>
                       <text x="50" y="84" font-family="Arial, sans-serif" font-weight="900" font-size="14.5" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">LOUVORES</text>
                     </svg>`;
 
@@ -126,9 +141,6 @@
 
                 grid.appendChild(card);
             });
-
-
-
         }
 
         function filtrarCifras() {

@@ -15,12 +15,12 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
 }
 
 body {
   color: var(--cor-texto);
-  line-height: 1.6;
+  line-height: 1.65;
   background-color: var(--cor-branco);
 }
 
@@ -45,12 +45,15 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .header nav {
   display: flex;
   gap: 15px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .header nav a {
@@ -114,7 +117,7 @@ body {
 }
 
 .hero h1 {
-  font-size: 2.6rem;
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
   line-height: 1.25;
   margin: 20px 0;
 }
@@ -182,7 +185,7 @@ body {
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 30px;
 }
 
@@ -200,6 +203,7 @@ body {
   transition: 0.3s;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: space-between;
 }
 
@@ -207,11 +211,13 @@ body {
   transform: translateY(-5px);
 }
 
-.card.featured {
+.card.featured,
+.card.card-destaque {
   border: 2px solid var(--cor-destaque);
 }
 
-.tag {
+.tag,
+.badge-destaque {
   position: absolute;
   top: -12px;
   left: 50%;
@@ -222,6 +228,7 @@ body {
   border-radius: 12px;
   font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .card-icon {
@@ -243,8 +250,9 @@ body {
   transform: translateY(-3px);
 }
 
-
+.card h2,
 .card h3 {
+  font-size: 1.2rem;
   color: var(--cor-primaria);
   margin-bottom: 12px;
 }
@@ -252,9 +260,8 @@ body {
 .card p {
   font-size: 0.95rem;
   margin-bottom: 25px;
-  color: #64748b;
+  color: #475569;
 }
-
 
 .btn-card {
   width: 100%;
@@ -279,7 +286,7 @@ body {
   background-color: var(--cor-destaque);
   border-color: var(--cor-destaque);
   color: var(--cor-branco);
-  padding: 12px 20px
+  padding: 12px 20px;
 }
 
 .btn-card.primary:hover {
@@ -289,13 +296,27 @@ body {
 .btn-card-spaced {
   margin-top: 15px;
 }
-/* 1. Faz os 3 cards terem a mesma estrutura vertical */
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+
+.editorial-guide {
+  margin: 48px auto 0;
+  max-width: 820px;
+  line-height: 1.75;
+  color: var(--cor-texto);
+}
+
+.editorial-guide h2 {
+  font-size: 1.5rem;
+  color: var(--cor-primaria);
+  margin-bottom: 12px;
+}
+
+.editorial-guide p,
+.editorial-guide ol {
+  margin-bottom: 14px;
+}
+
+.editorial-guide ol {
+  padding-left: 20px;
 }
 
 /* 2. Iguala <button> e <a> no tamanho, fonte e alinhamento */
@@ -304,49 +325,29 @@ body {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 44px;          /* Mesma altura exata nos 3 botões */
+  height: 44px;
   padding: 0 20px;
-  font-family: inherit;  /* Corrige a fonte maior do <button> vs <a> */
-  font-size: 14px;       /* Mesmo tamanho de letra nos 3 */
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
   box-sizing: border-box;
-  margin-top: auto;      /* Empurra os 3 botões para alinharem na base do card */
+  margin-top: auto;
 }
 
-/* 3. Deixa o selo "Mais Procurado" flutuando no topo sem empurrar o ícone de Cifras */
+/* 3. Deixa o selo "Mais Procurado" flutuando no canto superior direito */
 .badge-destaque {
   position: absolute;
   top: 12px;
   right: 14px;
+  left: auto;
+  transform: none;
   font-size: 11px;
   font-weight: 600;
 }
 
-
 /* Cifras */
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
-  color: #1f2937;
-  background-color: #f9fafb;
-}
-
-.container {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Cabeçalho */
 .topo {
   background: #111827;
   color: #fff;
@@ -359,26 +360,20 @@ body {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
-.logo {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1.2rem;
-}
-
-.logo span {
-  font-weight: 400;
-  color: #9ca3af;
-  font-size: 0.95rem;
+.topo nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 .topo nav a {
   color: #e5e7eb;
   text-decoration: none;
-  margin-left: 18px;
   font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .topo nav a:hover {
@@ -387,28 +382,33 @@ body {
 
 /* Conteúdo Principal */
 .conteudo-principal {
-  background: #ffffff;
+  max-width: 860px;
+  margin: 0 auto 40px;
+  background: var(--cor-branco);
   padding: 32px;
   border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  margin-bottom: 40px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 h1 {
-  font-size: 1.85rem;
-  color: #fff;
+  font-size: clamp(1.6rem, 3vw, 1.95rem);
+  color: var(--cor-primaria);
   margin-bottom: 8px;
 }
 
+.hero h1 {
+  color: var(--cor-branco);
+}
+
 .subtitulo {
-  color: #6b7280;
+  color: #475569;
   margin-bottom: 24px;
   font-size: 1.05rem;
 }
 
 h2 {
   font-size: 1.3rem;
-  color: #1f2937;
+  color: var(--cor-primaria);
   margin: 24px 0 12px;
 }
 
@@ -450,6 +450,7 @@ p {
   background: #1d4ed8;
 }
 
+
 .controles .btn-secundario {
   background: #4b5563;
 }
@@ -464,15 +465,20 @@ p {
   margin-bottom: 24px;
 }
 
-pre {
+pre,
+pre b,
+pre u {
   font-family: "Courier New", Courier, monospace;
+}
+
+pre {
   font-size: 1.05rem;
   line-height: 1.5;
   color: #111827;
 }
 
 pre b {
-  color: #d97706;
+  color: #b45309;
   font-weight: 700;
 }
 
@@ -494,7 +500,8 @@ pre b {
   outline: none;
 }
 
-#campo-busca:focus {
+#campo-busca:focus,
+#campo-busca:focus-visible {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
@@ -529,7 +536,7 @@ pre b {
 
 .contador {
   font-size: 0.9rem;
-  color: #6b7280;
+  color: #475569;
   margin-bottom: 16px;
 }
 
@@ -578,17 +585,15 @@ pre b {
   object-fit: cover;
 }
 
-
-
 /* Ajuste quando a miniatura for a imagem da Harpa */
 .card-thumb.thumb-img {
   background: transparent;
   padding: 2px;
 }
 
-
 /* Bloco de textos à direita */
 .card-info {
+  min-width: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -604,16 +609,15 @@ pre b {
   text-overflow: ellipsis;
 }
 
+
 .card-info p {
   margin: 2px 0 0;
   font-size: 12px;
-  color: #64748b;
+  color: #475569;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-
 
 /* Lista de Teoria */
 .teoria-aplicada ul {
@@ -657,7 +661,7 @@ pre b {
 /* Rodapé */
 .rodape {
   background: #111827;
-  color: #9ca3af;
+  color: #cbd5e1;
   padding: 24px 0;
   text-align: center;
   font-size: 0.9rem;
@@ -665,20 +669,26 @@ pre b {
 
 .links-rodape {
   margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
 }
 
 .links-rodape a {
-  color: #d1d5db;
+  color: #e2e8f0;
   text-decoration: none;
-  margin: 0 10px;
+}
+
+.links-rodape a:hover {
+  text-decoration: underline;
 }
 
 @media print {
-  .topo, .ferramentas-cifra, .box-downloads, .rodape {
+  .topo, .ferramentas-cifra, .box-downloads, .rodape, .adsbygoogle {
     display: none;
   }
 }
-
 
 /* 4. Família Projeto de Deus */
 .family {
@@ -704,7 +714,7 @@ pre b {
   overflow: hidden;
   margin: 0 auto 14px;
   border: 2px solid #e2e8f0;
-  flex-shrink: 0; /* Impede que a foto fique oval/amassada */
+  flex-shrink: 0;
 }
 
 /* Foto maior no bloco principal (David Messias) */
@@ -719,17 +729,21 @@ pre b {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top; /* Mantém o rosto centralizado sem cortar a cabeça */
+  object-position: center top;
 }
 
 /* Ajuste no celular para centralizar a foto principal acima do texto */
 @media (max-width: 600px) {
+  .author-box {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+  }
+
   .avatar-familia.avatar-principal {
     margin: 0 auto 12px;
   }
 }
-
-
 
 .author-info h3 {
   font-size: 1.4rem;
@@ -753,7 +767,6 @@ blockquote {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px;
 }
-
 .family-card {
   background-color: var(--cor-fundo-claro);
   padding: 25px;
@@ -801,6 +814,7 @@ blockquote {
 
 .cta-final h2 {
   font-size: 2rem;
+  color: var(--cor-branco);
   margin-bottom: 10px;
 }
 
@@ -869,6 +883,9 @@ blockquote {
   border-radius: 50%;
   border: none;
   font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   cursor: pointer;
   z-index: 999;
@@ -900,10 +917,11 @@ blockquote {
   border-radius: 12px;
   width: 100%;
   max-width: 550px;
+  max-height: 85vh;
+  overflow-y: auto;
   position: relative;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
-
 .modal-content h2 {
   color: var(--cor-primaria);
   margin-bottom: 6px;
@@ -911,7 +929,7 @@ blockquote {
 
 .modal-subtitle {
   margin-bottom: 15px;
-  color: #64748b;
+  color: #475569;
   font-size: 0.95rem;
 }
 
@@ -919,9 +937,12 @@ blockquote {
   position: absolute;
   top: 15px;
   right: 20px;
+  background: transparent;
+  border: none;
+  padding: 0;
   font-size: 2rem;
   font-weight: bold;
-  color: #64748b;
+  color: #475569;
   cursor: pointer;
   line-height: 1;
 }
@@ -972,7 +993,8 @@ blockquote {
   transition: border-color 0.2s;
 }
 
-.modal-search:focus {
+.modal-search:focus,
+.modal-search:focus-visible {
   border-color: var(--cor-destaque);
 }
 
@@ -1046,7 +1068,8 @@ blockquote {
   margin-top: 12px;
 }
 
-.page-article ul {
+.page-article ul,
+.page-article ol {
   margin-top: 12px;
   padding-left: 20px;
 }
@@ -1054,10 +1077,9 @@ blockquote {
 .page-article li {
   margin-bottom: 8px;
 }
-
 .page-article a {
-  color: var(--cor-destaque);
-  font-weight: 500;
+  color: var(--cor-destaque-hover);
+  font-weight: 600;
 }
 
 /* 9. Artigos do Blog (Dicas e Aulas) */
@@ -1070,13 +1092,13 @@ blockquote {
 .back-link {
   text-decoration: none;
   font-weight: 600;
-  color: var(--cor-destaque);
+  color: var(--cor-destaque-hover);
   display: inline-block;
   transition: color 0.2s;
 }
 
 .back-link:hover {
-  color: var(--cor-destaque-hover);
+  color: var(--cor-primaria);
 }
 
 .page-blog-post h1 {
@@ -1086,7 +1108,7 @@ blockquote {
 }
 
 .article-meta {
-  color: #64748b;
+  color: #475569;
   margin-top: 5px;
   font-size: 0.92rem;
 }
@@ -1105,7 +1127,8 @@ blockquote {
   margin-top: 12px;
 }
 
-.page-blog-post ul {
+.page-blog-post ul,
+.page-blog-post ol {
   margin-top: 12px;
   padding-left: 20px;
 }
@@ -1115,8 +1138,8 @@ blockquote {
 }
 
 .page-blog-post a:not(.back-link) {
-  color: var(--cor-destaque);
-  font-weight: 500;
+  color: var(--cor-destaque-hover);
+  font-weight: 600;
 }
 
 .formula-box {
@@ -1168,7 +1191,8 @@ blockquote {
   transition: border-color 0.2s;
 }
 
-.form-control:focus {
+.form-control:focus,
+.form-control:focus-visible {
   border-color: var(--cor-destaque);
 }
 
@@ -1206,8 +1230,11 @@ blockquote {
   border: 1px solid #e2e8f0;
 }
 
+
+.contact-info-box h2,
 .contact-info-box h3 {
   color: var(--cor-primaria);
+  margin-top: 0;
   margin-bottom: 8px;
 }
 
@@ -1262,14 +1289,15 @@ blockquote {
     justify-content: center;
   }
 }
+
 /* =========================================================
    CORREÇÃO E ESTILOS DA PÁGINA INICIAL (ADICIONAR NO FINAL)
    ========================================================= */
 
 body {
-  background-color: #ffffff;
-  color: #334155;
-  font-family: "Poppins", sans-serif;
+  background-color: var(--cor-branco);
+  color: var(--cor-texto);
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
 }
 
 .container {
@@ -1280,25 +1308,25 @@ body {
 
 /* Garante as cores corretas no Topo e Hero */
 .header {
-  background-color: #0f172a;
-  color: #ffffff;
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
 }
 
 .logo {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--cor-branco);
 }
 
 .logo span {
-  color: #d97706;
+  color: var(--cor-destaque);
   font-size: inherit;
   font-weight: 700;
 }
 
 .hero {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+  color: var(--cor-branco);
 }
 
 .hero .badge {
@@ -1312,27 +1340,31 @@ body {
 /* 4. Seção Família: Projeto de DEUS */
 .family {
   padding: 80px 0;
-  background-color: #ffffff;
-  color: #334155;
+  background-color: var(--cor-branco);
+  color: var(--cor-texto);
 }
 
 .author-box {
   display: flex;
   align-items: center;
   gap: 24px;
-  background-color: #f8fafc;
-  border-left: 5px solid #d97706;
+  background-color: var(--cor-fundo-claro);
+  border-left: 5px solid var(--cor-destaque);
   padding: 30px;
   border-radius: 12px;
   margin-bottom: 40px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
+.author-box blockquote {
+  color: var(--cor-texto);
+}
+
 .avatar-placeholder {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background-color: #0f172a;
+  background-color: var(--cor-primaria);
   color: #fbbf24;
   font-size: 1.5rem;
   font-weight: 700;
@@ -1343,18 +1375,19 @@ body {
 }
 
 .author-info h3 {
-  color: #0f172a;
+  color: var(--cor-primaria);
   font-size: 1.4rem;
   margin-bottom: 4px;
 }
 
 .author-info .role {
   display: inline-block;
-  color: #d97706;
+  color: var(--cor-destaque-hover);
   font-weight: 600;
   font-size: 0.9rem;
   margin-bottom: 12px;
 }
+
 
 .author-info blockquote {
   color: #475569;
@@ -1369,7 +1402,7 @@ body {
 }
 
 .family-card {
-  background-color: #f8fafc;
+  background-color: var(--cor-fundo-claro);
   padding: 25px 20px;
   border-radius: 12px;
   text-align: center;
@@ -1383,8 +1416,8 @@ body {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background-color: #1e293b;
-  color: #ffffff;
+  background-color: var(--cor-secundaria);
+  color: var(--cor-branco);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -1393,7 +1426,7 @@ body {
 }
 
 .family-card h4 {
-  color: #0f172a;
+  color: var(--cor-primaria);
   font-size: 1.15rem;
   margin-bottom: 10px;
 }
@@ -1406,21 +1439,21 @@ body {
 }
 
 .family-card span {
-  color: #d97706;
+  color: var(--cor-destaque-hover);
   font-weight: 600;
   font-size: 0.85rem;
 }
 
 /* 5. Chamada Final (CTA) */
 .cta-final {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+  color: var(--cor-branco);
   text-align: center;
   padding: 75px 0;
 }
 
 .cta-final h2 {
-  color: #ffffff;
+  color: var(--cor-branco);
   font-size: 2rem;
   margin-bottom: 15px;
 }
@@ -1432,8 +1465,8 @@ body {
 }
 
 .btn-whatsapp-large {
-  background-color: #25d366;
-  color: #ffffff;
+  background-color: var(--cor-whatsapp);
+  color: var(--cor-branco);
   border: none;
   padding: 16px 34px;
   border-radius: 8px;
@@ -1444,7 +1477,7 @@ body {
 }
 
 .btn-whatsapp-large:hover {
-  background-color: #1ebe5d;
+  background-color: var(--cor-whatsapp-hover);
   transform: translateY(-2px);
 }
 
@@ -1477,14 +1510,14 @@ body {
 }
 
 .footer-links a:hover {
-  color: #d97706;
+  color: var(--cor-destaque);
 }
 
 /* Modais (Ocultos até clicar) e Botão Flutuante */
 .modal {
   display: none;
   position: fixed;
-  z-index: 1000;
+  z-index: 9999;
   left: 0;
   top: 0;
   width: 100%;
@@ -1496,8 +1529,8 @@ body {
 }
 
 .modal-content {
-  background-color: #ffffff;
-  color: #334155;
+  background-color: var(--cor-branco);
+  color: var(--cor-texto);
   padding: 30px;
   border-radius: 12px;
   max-width: 600px;
@@ -1507,14 +1540,19 @@ body {
   position: relative;
 }
 
+
 .close-modal {
   position: absolute;
   top: 15px;
   right: 20px;
+  background: transparent;
+  border: none;
+  padding: 0;
   font-size: 1.8rem;
   font-weight: bold;
-  color: #64748b;
+  color: #475569;
   cursor: pointer;
+  line-height: 1;
 }
 
 .whatsapp-float {
@@ -1524,10 +1562,13 @@ body {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background-color: #25d366;
-  color: #ffffff;
+  background-color: var(--cor-whatsapp);
+  color: var(--cor-branco);
   border: none;
   font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
   z-index: 999;
@@ -1538,13 +1579,15 @@ body {
     flex-direction: column;
     text-align: center;
   }
+
   .footer-content {
     flex-direction: column;
     text-align: center;
   }
+}
 
-  .area-cifra u {
-  text-decoration-color: #e67e22; /* Mesma cor laranja dos acordes */
+.area-cifra u {
+  text-decoration-color: var(--cor-destaque-hover);
   text-underline-offset: 3px;
   text-decoration-thickness: 1.5px;
 }
@@ -1557,20 +1600,24 @@ body {
 }
 
 @media (max-width: 900px) {
-  .cifras-grid { grid-template-columns: repeat(2, 1fr); }
+  .cifras-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 600px) {
-  .cifras-grid { grid-template-columns: 1fr; }
+  .cifras-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* Card Horizontal Compacto (Estilo Referência 1 no Tema Claro) */
+/* Card Horizontal Compacto */
 .cifra-card {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  background: #ffffff;
+  background: var(--cor-branco);
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   text-decoration: none;
@@ -1600,6 +1647,7 @@ body {
 
 /* Textos alinhados à esquerda */
 .cifra-info {
+  min-width: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1609,7 +1657,7 @@ body {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--cor-primaria);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1618,11 +1666,8 @@ body {
 .cifra-sub {
   margin: 2px 0 0;
   font-size: 12px;
-  color: #64748b;
+  color: #475569;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-
 }
