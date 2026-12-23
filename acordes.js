@@ -436,6 +436,32 @@ const NOTAS_PARA_SEMITOM = {
   Cb: 11,
 };
 
+const PARES_ENARMONICOS = {
+  "C#": "Db",
+  Db: "C#",
+  "D#": "Eb",
+  Eb: "D#",
+  "F#": "Gb",
+  Gb: "F#",
+  "G#": "Ab",
+  Ab: "G#",
+  "A#": "Bb",
+  Bb: "A#",
+};
+
+function trocarEnarmonia(cifra) {
+  return cifra.replace(
+    /([A-G][#b])/g,
+    (nota) => PARES_ENARMONICOS[nota] || nota,
+  );
+}
+
+function buscarNoDicionario(nome) {
+  if (DICIONARIO_ACORDES[nome]) return DICIONARIO_ACORDES[nome];
+  const alt = trocarEnarmonia(nome);
+  return DICIONARIO_ACORDES[alt] || null;
+}
+
 const TECLAS_BRANCAS_OITAVA = Array.of(0, 2, 4, 5, 7, 9, 11);
 const TECLAS_PRETAS_OITAVA = Array.of(
   { semitom: 1, aposBranca: 0 },
@@ -496,18 +522,18 @@ function gerarTextoTecladoPorCifra(nomeAcorde) {
     B: 11,
   };
   const nomes = [
-    "Dó",
-    "Dó#",
-    "Ré",
-    "Ré#",
-    "Mi",
-    "Fá",
-    "Fá#",
-    "Sol",
-    "Sol#",
-    "Lá",
-    "Lá#",
-    "Si",
+    "C",
+    "C#",
+    "D",
+    "D#",
+    "E",
+    "F",
+    "F#",
+    "G",
+    "G#",
+    "A",
+    "A#",
+    "B",
   ];
 
   const [corpo, baixoStr] = nomeAcorde.trim().split("/");
@@ -538,11 +564,86 @@ function gerarTextoTecladoPorCifra(nomeAcorde) {
   return notas;
 }
 
-function gerarSvgTeclado(textoTeclado, nomeAcorde = "") {
-  const entrada = textoTeclado || gerarTextoTecladoPorCifra(nomeAcorde);
-  if (!entrada) return "";
+function calcularIndicesPorCifra(nomeAcorde) {
+  const baixo = new Set();
+  const acorde = new Set();
+  if (!nomeAcorde) return { baixo, acorde };
 
-  const { baixo, acorde } = extrairIndicesTeclado(entrada);
+  const mapa = {
+    C: 0,
+    "C#": 1,
+    Db: 1,
+    D: 2,
+    "D#": 3,
+    Eb: 3,
+    E: 4,
+    F: 5,
+    "F#": 6,
+    Gb: 6,
+    G: 7,
+    "G#": 8,
+    Ab: 8,
+    A: 9,
+    "A#": 10,
+    Bb: 10,
+    B: 11,
+  };
+
+  const [corpo, baixoStr] = nomeAcorde.trim().split("/");
+  const match = corpo.match(/^([A-G][#b]?)(.*)$/);
+  if (!match) return { baixo, acorde };
+
+  const tonica = mapa[match[1]];
+  const suf = match[2];
+  if (tonica === undefined) return { baixo, acorde };
+
+  let intervalos = Array.of(0, 4, 7);
+  if (/^(dim|°)/.test(suf)) intervalos = Array.of(0, 3, 6);
+  else if (/^m7\(b5\)|^ø/.test(suf)) intervalos = Array.of(0, 3, 6, 10);
+  else if (/^m(?!aj)/.test(suf)) intervalos = Array.of(0, 3, 7);
+  else if (/^sus4/.test(suf)) intervalos = Array.of(0, 5, 7);
+  else if (/^sus2/.test(suf)) intervalos = Array.of(0, 2, 7);
+  else if (/^aug|\+/.test(suf)) intervalos = Array.of(0, 4, 8);
+
+  if (/7M|maj7/.test(suf)) intervalos.push(11);
+  else if (/7/.test(suf) && !intervalos.includes(10)) intervalos.push(10);
+  if (/b9/.test(suf)) intervalos.push(13);
+  else if (/9/.test(suf)) intervalos.push(14);
+
+  const baixoMatch = baixoStr?.match(/^([A-G][#b]?)/);
+  const temBaixo = baixoMatch && mapa[baixoMatch[1]] !== undefined;
+  const deslocamento = temBaixo ? 12 : 0;
+
+  if (temBaixo) {
+    baixo.add(mapa[baixoMatch[1]]);
+  }
+
+  intervalos.forEach((i) => {
+    const idx = (tonica + i + deslocamento) % 24;
+    acorde.add(idx);
+  });
+
+  return { baixo, acorde };
+}
+
+function gerarSvgTeclado(textoTeclado, nomeAcorde = "") {
+  let baixo = new Set();
+  let acorde = new Set();
+
+  if (textoTeclado) {
+    try {
+      const res = extrairIndicesTeclado(textoTeclado);
+      if (res?.baixo) baixo = res.baixo;
+      if (res?.acorde) acorde = res.acorde;
+    } catch (e) {}
+  }
+
+  if (baixo.size === 0 && acorde.size === 0) {
+    const calc = calcularIndicesPorCifra(nomeAcorde);
+    baixo = calc.baixo;
+    acorde = calc.acorde;
+  }
+
   const larguraBranca = 16;
   const alturaBranca = 58;
   const larguraPreta = 10;
@@ -579,7 +680,7 @@ function gerarSvgTeclado(textoTeclado, nomeAcorde = "") {
   }
 
   return `
-    <svg class="svg-teclado" viewBox="0 0 ${larguraTotal} ${alturaBranca}" role="img" aria-label="Teclado para ${entrada}">
+    <svg class="svg-teclado" viewBox="0 0 ${larguraTotal} ${alturaBranca}" role="img" aria-label="Teclado para ${nomeAcorde || textoTeclado}">
       ${brancasHtml}
       ${pretasHtml}
     </svg>
@@ -725,10 +826,13 @@ function detectarAcordesNaTela() {
     document.body;
   area.querySelectorAll("b, span").forEach((el) => {
     const nome = el.textContent.trim();
-    if (DICIONARIO_ACORDES[nome] && !encontrados.includes(nome)) {
+    const ehCifra =
+      /^[A-G][#b]?(m|maj|dim|aug|sus|add|M|\d|\(|\/|[A-G][#b]?)*$/.test(nome);
+    if ((buscarNoDicionario(nome) || ehCifra) && !encontrados.includes(nome)) {
       encontrados.push(nome);
     }
   });
+
   if (encontrados.length <= 3) {
     const texto = area.innerText || "";
     Object.keys(DICIONARIO_ACORDES)
