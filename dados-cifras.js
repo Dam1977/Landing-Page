@@ -1965,3 +1965,10 @@ const bancoCifras = {
     enc: "",
   },
 };
+/*
+ * DESTAQUE DA SEMANA (HOME - index.html)
+ * 1. Search Console: ordene as consultas por "Impressões" no período mais recente.
+ * 2. Troque apenas o texto entre aspas abaixo pela chave exata em bancoCifras.
+ * 3. Salve (Ctrl + S), teste com Ctrl + F5 e envie para o GitHub.
+ */
+const CIFRA_DESTAQUE_SEMANA = "louvor-poder-da-adoracao";

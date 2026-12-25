@@ -72,7 +72,7 @@ function mudarFormatoPartitura(formato) {
   const botoes = {
     todas: document.getElementById("btnFmtTodas"),
     encore: document.getElementById("btnFmtEncore"),
-    musescore: document.getElementById("btnFmtMusescore")
+    musescore: document.getElementById("btnFmtMusescore"),
   };
 
   for (let chave in botoes) {
@@ -85,14 +85,17 @@ function mudarFormatoPartitura(formato) {
 }
 
 function filtrarPartituras() {
-  const termo = normalizarTexto(document.getElementById("campoBuscaPartitura").value);
+  const termo = normalizarTexto(
+    document.getElementById("campoBuscaPartitura").value,
+  );
   const itens = document.querySelectorAll("#listaPartituras li");
 
   itens.forEach((item) => {
     const fmtItem = item.getAttribute("data-formato");
     const textoMusica = normalizarTexto(item.querySelector("span").textContent);
 
-    const bateFormato = formatoAtualPartitura === "todas" || fmtItem === formatoAtualPartitura;
+    const bateFormato =
+      formatoAtualPartitura === "todas" || fmtItem === formatoAtualPartitura;
     const bateTexto = textoMusica.includes(termo);
 
     item.style.display = bateFormato && bateTexto ? "flex" : "none";
@@ -119,7 +122,7 @@ function mudarCategoriaCifra(categoria) {
   const botoes = {
     todas: document.getElementById("btnCatTodas"),
     harpa: document.getElementById("btnCatHarpa"),
-    avulsos: document.getElementById("btnCatAvulsos")
+    avulsos: document.getElementById("btnCatAvulsos"),
   };
 
   for (let chave in botoes) {
@@ -132,14 +135,17 @@ function mudarCategoriaCifra(categoria) {
 }
 
 function filtrarCifras() {
-  const termo = normalizarTexto(document.getElementById("campoBuscaCifra").value);
+  const termo = normalizarTexto(
+    document.getElementById("campoBuscaCifra").value,
+  );
   const itens = document.querySelectorAll("#listaCifras li");
 
   itens.forEach((item) => {
     const catItem = item.getAttribute("data-categoria");
     const textoHino = normalizarTexto(item.querySelector("span").textContent);
 
-    const bateCategoria = categoriaAtualCifra === "todas" || catItem === categoriaAtualCifra;
+    const bateCategoria =
+      categoriaAtualCifra === "todas" || catItem === categoriaAtualCifra;
     const bateTexto = textoHino.includes(termo);
 
     item.style.display = bateCategoria && bateTexto ? "flex" : "none";

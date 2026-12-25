@@ -122,10 +122,37 @@
               Cifras da Harpa Cristã e louvores organizados para facilitar seu
               acompanhamento em ensaios e cultos.
             </p>
+
+
+            <div
+              style="margin: 14px 0 16px; padding: 10px 12px; background-color: #fff8eb; border: 1px solid #f0c36d; border-radius: 8px; text-align: center;">
+              <span
+                style="display: block; margin-bottom: 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #b4690e;">
+                Mais buscada da semana
+              </span>
+              <a id="linkCifraSemana" href="cifras.html?id=louvor-poder-da-adoracao"
+                style="display: inline-block; font-size: 0.92rem; font-weight: 700; color: #162436; text-decoration: none;">
+                Poder da Adoração &rarr;
+              </a>
+            </div>
+
+            <script>
+              if (typeof CIFRA_DESTAQUE_SEMANA !== "undefined" && typeof bancoCifras !== "undefined") {
+                const destaque = bancoCifras[CIFRA_DESTAQUE_SEMANA];
+                const linkDestaque = document.getElementById("linkCifraSemana");
+                if (destaque && linkDestaque) {
+                  linkDestaque.href = `cifras.html?id=${CIFRA_DESTAQUE_SEMANA}`;
+                  linkDestaque.textContent = `${destaque.titulo.split(" — ")[0]} →`;
+                }
+              }
+            </script>
+
+
             <a href="catalogo-cifras.html" class="btn-card">
               Acessar Cifras
             </a>
           </article>
+
         </div>
 
         <article class="editorial-guide"
@@ -289,33 +316,6 @@
     </div>
   </div>
 
-  <!-- JANELA DE CIFRAS (MODAL) -->
-  <div id="modalCifras" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalCifras">
-    <div class="modal-content">
-      <button type="button" class="close-modal" aria-label="Fechar janela de cifras"
-        onclick="fecharModalCifras()">&times;</button>
-      <h2 id="tituloModalCifras">🎸 Cifras Disponíveis</h2>
-      <p class="modal-subtitle">Escolha uma categoria ou digite para buscar:</p>
-
-      <div class="modal-tabs">
-        <button type="button" id="btnCatTodas" class="tab-btn active" onclick="mudarCategoriaCifra('todas')">
-          Todas
-        </button>
-        <button type="button" id="btnCatHarpa" class="tab-btn" onclick="mudarCategoriaCifra('harpa')">
-          Harpa Cristã
-        </button>
-        <button type="button" id="btnCatAvulsos" class="tab-btn" onclick="mudarCategoriaCifra('avulsos')">
-          Louvores Avulsos
-        </button>
-      </div>
-
-      <input type="text" id="campoBuscaCifra" class="modal-search" onkeyup="filtrarCifras()"
-        aria-label="Buscar louvor por número ou nome" placeholder="🔍 Digite o número ou nome do louvor..." />
-
-      <!-- Preenchido automaticamente pelo script.js usando o dados.js -->
-      <ul id="listaCifras" class="lista-arquivos"></ul>
-    </div>
-  </div>
 
   <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
   <button type="button" class="whatsapp-float" title="Fale conosco no WhatsApp" aria-label="Fale conosco no WhatsApp"
