@@ -1,10 +1,14 @@
 /* Configurações Gerais e Variáveis de Cores */
 :root {
-  --cor-primaria: #0f172a; /* Azul marinho escuro elegante */
-  --cor-secundaria: #1e293b; /* Azul ardósia */
-  --cor-destaque: #d97706; /* Dourado/Âmbar musical */
+  --cor-primaria: #0f172a;
+  /* Azul marinho escuro elegante */
+  --cor-secundaria: #1e293b;
+  /* Azul ardósia */
+  --cor-destaque: #d97706;
+  /* Dourado/Âmbar musical */
   --cor-destaque-hover: #b45309;
-  --cor-whatsapp: #25d366; /* Verde WhatsApp */
+  --cor-whatsapp: #25d366;
+  /* Verde WhatsApp */
   --cor-whatsapp-hover: #1ebe5d;
   --cor-texto: #334155;
   --cor-fundo-claro: #f8fafc;
@@ -654,9 +658,17 @@ pre b {
   color: #fff;
 }
 
-.btn-download.pdf { background: #dc2626; }
-.btn-download.mscz { background: #2563eb; }
-.btn-download.enc { background: #059669; }
+.btn-download.pdf {
+  background: #dc2626;
+}
+
+.btn-download.mscz {
+  background: #2563eb;
+}
+
+.btn-download.enc {
+  background: #059669;
+}
 
 /* Rodapé */
 .rodape {
@@ -685,7 +697,12 @@ pre b {
 }
 
 @media print {
-  .topo, .ferramentas-cifra, .box-downloads, .rodape, .adsbygoogle {
+
+  .topo,
+  .ferramentas-cifra,
+  .box-downloads,
+  .rodape,
+  .adsbygoogle {
     display: none;
   }
 }
@@ -767,6 +784,7 @@ blockquote {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px;
 }
+
 .family-card {
   background-color: var(--cor-fundo-claro);
   padding: 25px;
@@ -922,6 +940,7 @@ blockquote {
   position: relative;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
+
 .modal-content h2 {
   color: var(--cor-primaria);
   margin-bottom: 6px;
@@ -1077,6 +1096,7 @@ blockquote {
 .page-article li {
   margin-bottom: 8px;
 }
+
 .page-article a {
   color: var(--cor-destaque-hover);
   font-weight: 600;
@@ -1163,7 +1183,7 @@ blockquote {
   color: var(--cor-primaria);
 }
 
-.page-contact > p {
+.page-contact>p {
   margin-top: 10px;
 }
 

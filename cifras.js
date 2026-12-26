@@ -1,6 +1,6 @@
 function mudarTom(semitons) {
   const acordes = document.querySelectorAll("#cifra-texto b");
-  acordes.forEach(el => {
+  acordes.forEach((el) => {
     const texto = el.textContent.trim();
     // Ignora marcadores como [Refrão] ou [Estrofes]
     if (texto.startsWith("[")) return;
@@ -12,7 +12,10 @@ function mudarTom(semitons) {
     let transposto = "";
     if (acordeLimpo.includes("/")) {
       const partes = acordeLimpo.split("/");
-      transposto = transporNota(partes[0], semitons) + "/" + transporNota(partes[1], semitons);
+      transposto =
+        transporNota(partes[0], semitons) +
+        "/" +
+        transporNota(partes[1], semitons);
     } else {
       transposto = transporNota(acordeLimpo, semitons);
     }
@@ -34,33 +37,35 @@ function mudarTom(semitons) {
 
 function alinharCifrasPeloSublinhado(containerElement) {
   if (!containerElement) return;
-  const linhas = containerElement.innerHTML.split('\n');
-  
+  const linhas = containerElement.innerHTML.split("\n");
+
   for (let i = 0; i < linhas.length - 1; i++) {
     const linhaAcordes = linhas[i];
     const linhaLetra = linhas[i + 1];
 
     // Verifica se a linha atual tem acordes (<b>) e a linha de baixo tem sublinhados (<u>)
-    if (linhaAcordes.includes('<b>') && linhaLetra.includes('<u>')) {
-      const textoAcordesLimpo = linhaAcordes.replace(/<\/?[^>]+(>|$)/g, '').trim();
+    if (linhaAcordes.includes("<b>") && linhaLetra.includes("<u>")) {
+      const textoAcordesLimpo = linhaAcordes
+        .replace(/<\/?[^>]+(>|$)/g, "")
+        .trim();
       const acordes = textoAcordesLimpo.split(/\s+/);
 
       // Descobre a posição exata (índice de caractere) de cada <u> na linha da letra
       const posicoes = [];
-      let textoSemTags = '';
+      let textoSemTags = "";
       let dentroDeTag = false;
 
       for (let j = 0; j < linhaLetra.length; j++) {
-        if (linhaLetra.slice(j, j + 3) === '<u>') {
+        if (linhaLetra.slice(j, j + 3) === "<u>") {
           posicoes.push(textoSemTags.length);
           j += 2;
           continue;
         }
-        if (linhaLetra[j] === '<') {
+        if (linhaLetra[j] === "<") {
           dentroDeTag = true;
           continue;
         }
-        if (linhaLetra[j] === '>') {
+        if (linhaLetra[j] === ">") {
           dentroDeTag = false;
           continue;
         }
@@ -71,13 +76,14 @@ function alinharCifrasPeloSublinhado(containerElement) {
 
       // Reconstrói a linha colocando cada acorde individualmente em <b> na coluna exata do <u>
       if (posicoes.length > 0) {
-        let novaLinhaAcordes = '';
+        let novaLinhaAcordes = "";
         let cursor = 0;
 
         acordes.forEach((acorde, idx) => {
           const alvo = posicoes[idx] !== undefined ? posicoes[idx] : cursor + 2;
           const espacosNecessarios = Math.max(idx === 0 ? 0 : 1, alvo - cursor);
-          novaLinhaAcordes += ' '.repeat(espacosNecessarios) + `<b>${acorde}</b>`;
+          novaLinhaAcordes +=
+            " ".repeat(espacosNecessarios) + `<b>${acorde}</b>`;
           cursor += espacosNecessarios + acorde.length;
         });
 
@@ -86,7 +92,7 @@ function alinharCifrasPeloSublinhado(containerElement) {
     }
   }
 
-  containerElement.innerHTML = linhas.join('\n');
+  containerElement.innerHTML = linhas.join("\n");
 }
 
 // Ativa o alinhamento automaticamente assim que o hino aparece na tela
